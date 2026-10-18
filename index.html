@@ -59,8 +59,21 @@
   .dday b{font-family:"Gowun Batang",serif;color:#A88B6B;font-weight:700}
 
   /* 갤러리 */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .gallery .photo{aspect-ratio:1;border-radius:4px}
+  .gallery-sec{padding-left:16px;padding-right:16px}
+  .feature .photo{aspect-ratio:4/5;border-radius:6px;margin-bottom:8px}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .gallery .photo{aspect-ratio:3/4;border-radius:4px}
+  .gallery .photo.hide{display:none}
+  .photo[data-i]{cursor:zoom-in}
+  .more{margin-top:18px;padding:10px 28px}
+  [hidden]{display:none !important}
+  .lb{position:fixed;inset:0;background:rgba(40,32,26,.94);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:86vh;object-fit:contain}
+  .lb button{position:absolute;background:none;border:0;color:#fff;font-size:28px;padding:16px;cursor:pointer;opacity:.8}
+  .lb .x{top:max(8px,env(safe-area-inset-top));right:4px}
+  .lb .prev{left:0}.lb .next{right:0}
+  .lb .count{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));color:#fff;font-size:13px;opacity:.7}
   .note{margin-top:16px;font-size:12px;color:var(--ink-soft)}
 
   /* 오시는 길 */
@@ -143,13 +156,15 @@
   </section>
 
   <!-- 갤러리 -->
-  <section class="reveal">
+  <section class="gallery-sec reveal">
     <svg class="deco" width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
       <circle cx="15" cy="9" r="3"/><path d="M15 6c0-4 5-5 5-1M15 6c0-4-5-5-5-1M18 9c4 0 5 5 1 5M12 9c-4 0-5 5-1 5M15 12v12M15 19c3-2 6-2 7 0M15 21c-3-2-6-2-7 0"/>
     </svg>
-    <p class="eyebrow">gallery</p>
+    <p class="eyebrow">gallery · jeju</p>
     <h2>우리의 순간</h2>
+    <div class="feature" id="feature"></div>
     <div class="gallery" id="gallery"></div>
+    <button class="btn more" id="more" type="button" hidden>사진 더 보기</button>
     <p class="note">사진은 11월 중순에 채워질 예정이에요.</p>
   </section>
 
@@ -265,10 +280,40 @@ if (d) {
 
 // 갤러리 (사진 전까지 자리 표시 9칸)
 const petal = `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="2.5"/><path d="M11 8.5c0-5 4-5 4-2M11 8.5c0-5-4-5-4-2M13.5 11c5 0 5 4 2 4M8.5 11c-5 0-5 4-2 4"/></svg>`;
-const pics = INFO.photos.gallery.length ? INFO.photos.gallery : Array(9).fill("");
-document.getElementById("gallery").innerHTML = pics.map((src, i) =>
-  `<div class="photo">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : petal}</div>`).join("");
+// 갤러리: 첫 장은 크게, 나머지는 세로 2열 그리드. 사진 전에는 자리 표시만.
+const pics = INFO.photos.gallery;
+const tile = (src, i) => src
+  ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy"></div>`
+  : `<div class="photo">${petal}</div>`;
+const SHOW = 8;  // 처음에 보이는 그리드 장수, 나머지는 "더 보기"
+document.getElementById("feature").innerHTML = tile(pics[0] || "", 0);
+document.getElementById("gallery").innerHTML = (pics.length ? pics.slice(1) : Array(6).fill(""))
+  .map((src, k) => tile(src, k + 1).replace('class="photo"', `class="photo${k >= SHOW ? " hide" : ""}"`)).join("");
+const more = document.getElementById("more");
+if (pics.length - 1 > SHOW) {
+  more.hidden = false;
+  more.onclick = () => { document.querySelectorAll(".gallery .hide").forEach(el => el.classList.remove("hide")); more.hidden = true; };
+}
+if (pics.length) document.querySelector(".gallery-sec .note").remove();
 if (INFO.photos.main) document.querySelector('[data-photo="main"]').innerHTML = `<img src="${esc(INFO.photos.main)}" alt="">`;
+
+// 사진 크게 보기 (좌우 넘기기)
+if (pics.length) {
+  const lb = document.createElement("div");
+  lb.className = "lb";
+  lb.innerHTML = `<img alt=""><button class="x" aria-label="닫기">×</button><button class="prev" aria-label="이전">‹</button><button class="next" aria-label="다음">›</button><span class="count"></span>`;
+  document.body.append(lb);
+  let cur = 0, sx = 0;
+  const show = i => { cur = (i + pics.length) % pics.length; lb.querySelector("img").src = pics[cur]; lb.querySelector(".count").textContent = `${cur + 1} / ${pics.length}`; };
+  document.querySelector(".gallery-sec").onclick = e => { const p = e.target.closest("[data-i]"); if (p) { show(+p.dataset.i); lb.classList.add("open"); } };
+  lb.onclick = e => {
+    if (e.target.matches(".prev")) show(cur - 1);
+    else if (e.target.matches(".next")) show(cur + 1);
+    else if (e.target.matches(".x") || e.target === lb) lb.classList.remove("open");
+  };
+  lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+}
 
 // 지도 링크
 const q = encodeURIComponent(INFO.address || INFO.venueName || "");
