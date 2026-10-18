@@ -49,7 +49,7 @@
 
   /* 달력 */
   .cal{max-width:300px;margin:0 auto;font-size:13px}
-  .cal table{width:100%;border-collapse:collapse}
+  .cal table{width:100%;border-collapse:collapse;table-layout:fixed}
   .cal th{font-weight:400;color:var(--ink-soft);padding:6px 0;font-size:12px}
   .cal td{padding:7px 0;height:36px}
   .cal th:first-child,.cal td:first-child{color:#C08A7A}
@@ -102,7 +102,7 @@
 
   <!-- 표지 -->
   <section class="hero">
-    <p class="eyebrow">our little fairy tale</p>
+    <p class="eyebrow" data-f="enNames" style="text-transform:none">our little fairy tale</p>
     <div class="arch">
       <svg class="frame" viewBox="0 0 274 357" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
         <path d="M6 351V137C6 65 65 6 137 6s131 59 131 131v214z"/>
@@ -197,19 +197,21 @@
    빈 값("")은 화면에 [입력 필요]로 보입니다.
    ========================================================= */
 const INFO = {
-  groom: "",                // 신랑 이름
-  bride: "",                // 신부 이름
-  date: "",                 // 예식 일시, 예: "2027-03-20T13:30"
-  venueName: "",            // 예식장 이름 + 홀, 예: "○○웨딩홀 3층 그랜드홀"
-  address: "",              // 도로명 주소
-  greeting: "",             // 인사말 (줄바꿈은 \n)
-  parents: [                // 혼주 표기, 안 넣으려면 [] 로
-    // { side: "신랑", father: "", mother: "", order: "장남" },
-    // { side: "신부", father: "", mother: "", order: "장녀" },
+  groom: "윤찬유",          // 신랑 이름
+  bride: "백제윤",          // 신부 이름
+  enNames: "CHAN YOU ♡ JE YOON",
+  date: "2027-01-30T17:10", // 예식 일시
+  venueName: "JK아트컨벤션 4층 엠버루체홀",
+  address: "서울 영등포구 문래로 164 SK리더스뷰",
+  greeting: "삼십 도의 여름에 처음 만난 두 사람이\n영하의 겨울에 결혼합니다.\n삶에 차가운 바람이 불어오는 날에도\n서로의 온기가 되어 주겠습니다.\n그 따뜻한 첫날에 함께해 주세요.",
+  parents: [                // 혼주 표기
+    { side: "신랑", father: "윤세균", mother: "김숙자", order: "아들" },
+    { side: "신부", father: "백현기", mother: "이정희", order: "딸" },
   ],
   transport: [              // 교통·주차 안내
-    // { title: "지하철", desc: "" },
-    // { title: "주차", desc: "" },
+    { title: "지하철", desc: "2호선 문래역 5번 출구로 나와 직진 300m (도보 약 5분)" },
+    { title: "셔틀버스", desc: "문래역 4번 출구 뒤편에서 운행" },
+    { title: "주차", desc: "건물 안 주차장 이용 가능" },
   ],
   accounts: [               // 계좌 — 저장소가 공개라서 실제 값은 확인 후에 넣어요
     // { side: "신랑측", list: [{ name: "", bank: "", number: "" }] },
@@ -228,6 +230,7 @@ const copy = (text, msg) => navigator.clipboard.writeText(text).then(() => toast
 const d = INFO.date ? new Date(INFO.date) : null;
 const W = ["일","월","화","수","목","금","토"];
 set("groom", val(INFO.groom, "신랑"));
+if (INFO.enNames) set("enNames", esc(INFO.enNames));
 set("bride", val(INFO.bride, "신부"));
 set("dateText", d
   ? `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} ${W[d.getDay()]}요일 ${d.getHours() < 12 ? "오전" : "오후"} ${d.getHours() % 12 || 12}시${d.getMinutes() ? " " + d.getMinutes() + "분" : ""}`
