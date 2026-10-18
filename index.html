@@ -7,107 +7,118 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FFFDF9; --paper:#FBF6EE; --beige:#E9DCC9; --sand:#CDB79E;
-    --ink:#5A4A3F; --ink-soft:#8A7A6E; --line:#E9DCC9;
+    --bg:#FFFDF9; --paper:#F8F3EB; --beige:#E9DCC9; --sand:#CDB79E; --sand-deep:#A8907A;
+    --ink:#3B312A; --ink-soft:#857669; --line:#E6DACB;
+    --serif-en:"Cormorant Garamond",serif; --serif-ko:"Nanum Myeongjo",serif;
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;font-variant-numeric:lining-nums}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:#F4EEE4;color:var(--ink);
+  body{margin:0;background:#EFE8DD;color:var(--ink);
        font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
-       font-weight:300;line-height:1.8;font-size:15px}
+       font-weight:300;line-height:1.85;font-size:15px;letter-spacing:-.005em}
   .page{max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden;min-height:100vh}
-  section{padding:72px 28px;text-align:center}
-  section + section{border-top:1px solid var(--line)}
-  .eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;
-           letter-spacing:.18em;color:var(--sand);text-transform:lowercase;margin:0 0 6px}
-  h2{font-family:"Gowun Batang",serif;font-weight:400;font-size:21px;margin:0 0 28px;letter-spacing:.04em}
-  .deco{display:block;margin:0 auto 18px;color:var(--sand)}
-  .todo{color:#B79C7E;background:#F6EEE2;border-radius:4px;padding:0 6px;font-size:.92em}
+  section{padding:88px 32px;text-align:center}
+  .label{font-family:var(--serif-en);font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sand-deep);margin:0}
+  .title{font-family:var(--serif-en);font-weight:300;font-size:40px;line-height:1.1;margin:10px 0 6px;letter-spacing:.01em}
+  h2{font-family:var(--serif-ko);font-weight:400;font-size:15px;color:var(--ink-soft);margin:0 0 40px;letter-spacing:.12em}
+  .todo{color:var(--sand-deep);background:var(--paper);padding:0 6px;font-size:.92em}
+
+  /* 구분선: 얇은 선 + 작은 잎 하나 */
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--sand);padding:0 32px}
+  .divider::before,.divider::after{content:"";flex:1;max-width:96px;height:1px;background:var(--line)}
 
   /* 표지 */
-  .hero{padding:56px 28px 64px;background:var(--bg)}
-  .arch{position:relative;width:250px;margin:24px auto 30px}
-  .arch svg.frame{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);color:var(--sand)}
-  .arch .photo{border-radius:125px 125px 6px 6px;aspect-ratio:3/4}
-  .names{font-family:"Gowun Batang",serif;font-size:24px;letter-spacing:.06em;margin:0}
-  .names .and{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--sand);margin:0 10px;font-size:22px}
-  .when{margin-top:14px;font-size:14px;color:var(--ink-soft);letter-spacing:.04em}
+  .hero{padding:0 0 72px}
+  .hero .top{padding:40px 32px 28px;display:flex;justify-content:space-between;align-items:baseline}
+  .hero .top span{font-family:var(--serif-en);font-size:12px;letter-spacing:.3em;color:var(--sand-deep)}
+  .hero .photo{aspect-ratio:3/4}
+  .hero .en{font-family:var(--serif-en);font-weight:300;font-size:44px;line-height:1.05;margin:40px 0 0;letter-spacing:.01em}
+  .hero .en i{font-weight:300;color:var(--sand);margin:0 .12em}
+  .names{font-family:var(--serif-ko);font-size:16px;letter-spacing:.2em;margin:22px 0 0}
+  .names .dot{color:var(--sand);margin:0 12px}
+  .when{margin:28px 0 0;font-family:var(--serif-en);font-size:17px;letter-spacing:.14em}
+  .where{margin:4px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
 
   /* 사진 자리 */
-  .photo{background:linear-gradient(160deg,#F3E9DB,#E9DCC9);display:flex;align-items:center;justify-content:center;
-         color:#BFA788;font-size:12px;letter-spacing:.08em;width:100%}
-  .photo svg{opacity:.6}
-  .photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .photo{background:linear-gradient(170deg,#F2EADF,#E6D9C6);display:flex;align-items:center;justify-content:center;
+         color:var(--sand-deep);font-family:var(--serif-en);font-size:12px;letter-spacing:.24em;width:100%;text-transform:uppercase}
+  .photo img{width:100%;height:100%;object-fit:cover}
 
   /* 인사말 */
-  .greeting p{margin:0;font-family:"Gowun Batang",serif;font-size:15px;line-height:2.1}
-  .parents{margin-top:36px;font-size:14px;line-height:2}
-  .parents b{font-weight:500}
+  .greeting [data-f="greeting"]{margin:0;font-family:var(--serif-ko);font-size:15px;line-height:2.25}
+  .parents{margin-top:52px;padding-top:32px;border-top:1px solid var(--line);font-size:14px;line-height:2.2}
+  .parents b{font-family:var(--serif-ko);font-weight:700;margin-left:6px}
 
   /* 달력 */
-  .cal{max-width:300px;margin:0 auto;font-size:13px}
+  .cal{max-width:300px;margin:0 auto;font-size:13px;font-family:var(--serif-en)}
   .cal table{width:100%;border-collapse:collapse;table-layout:fixed}
-  .cal th{font-weight:400;color:var(--ink-soft);padding:6px 0;font-size:12px}
-  .cal td{padding:7px 0;height:36px}
-  .cal th:first-child,.cal td:first-child{color:#C08A7A}
-  .cal .day{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;
-            background:var(--beige);color:var(--ink);font-weight:500}
-  .dday{margin-top:26px;font-size:14px}
-  .dday b{font-family:"Gowun Batang",serif;color:#A88B6B;font-weight:700}
+  .cal th{font-weight:500;color:var(--ink-soft);padding:6px 0 12px;font-size:11px;letter-spacing:.1em;font-family:"Noto Sans KR",sans-serif}
+  .cal td{padding:6px 0;height:36px;font-size:16px}
+  .cal th:first-child,.cal td:first-child{color:#B08070}
+  .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;
+            border:1px solid var(--ink);color:var(--ink);font-weight:500}
+  .dday{margin-top:32px;font-size:14px;color:var(--ink-soft)}
+  .dday b{font-family:var(--serif-en);font-size:20px;color:var(--ink);font-weight:500}
 
-  /* 갤러리 */
-  .gallery-sec{padding-left:16px;padding-right:16px}
-  .feature .photo{aspect-ratio:4/5;border-radius:6px;margin-bottom:8px}
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-  .gallery .photo{aspect-ratio:3/4;border-radius:4px}
+  /* 갤러리 — 사진이 주인공 */
+  .gallery-sec{padding-left:0;padding-right:0}
+  .feature .photo{aspect-ratio:4/5;margin-bottom:6px}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 6px}
+  .gallery .photo{aspect-ratio:3/4}
   .gallery .photo.hide{display:none}
   .photo[data-i]{cursor:zoom-in}
-  .more{margin-top:18px;padding:10px 28px}
+  .more{margin-top:28px;padding:10px 32px}
   [hidden]{display:none !important}
-  .lb{position:fixed;inset:0;background:rgba(40,32,26,.94);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
+  .lb{position:fixed;inset:0;background:rgba(30,25,21,.95);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
   .lb.open{display:flex}
   .lb img{max-width:100%;max-height:86vh;object-fit:contain}
   .lb button{position:absolute;background:none;border:0;color:#fff;font-size:28px;padding:16px;cursor:pointer;opacity:.8}
   .lb .x{top:max(8px,env(safe-area-inset-top));right:4px}
   .lb .prev{left:0}.lb .next{right:0}
-  .lb .count{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));color:#fff;font-size:13px;opacity:.7}
-  .note{margin-top:16px;font-size:12px;color:var(--ink-soft)}
+  .lb .count{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));color:#fff;font-size:13px;opacity:.7;font-family:var(--serif-en);letter-spacing:.1em}
+  .note{margin:20px 32px 0;font-size:12px;color:var(--ink-soft)}
 
   /* 오시는 길 */
-  .venue{font-family:"Gowun Batang",serif;font-size:17px;margin:0}
-  .addr{font-size:14px;color:var(--ink-soft);margin:4px 0 22px}
-  .maps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--beige);
-       background:#fff;color:var(--ink);border-radius:999px;padding:10px 12px;font:inherit;font-size:13px;
+  .venue{font-family:var(--serif-ko);font-size:18px;margin:0}
+  .addr{font-size:14px;color:var(--ink-soft);margin:6px 0 28px}
+  .maps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
+       background:transparent;color:var(--ink);border-radius:2px;padding:10px 12px;font:inherit;font-size:13px;
        text-decoration:none;cursor:pointer;min-height:44px}
   .btn:active{background:var(--paper)}
-  .info{text-align:left;margin-top:28px;font-size:14px}
-  .info dt{font-weight:500;margin-top:14px}
-  .info dd{margin:2px 0 0;color:var(--ink-soft)}
+  .info{text-align:left;margin:40px 0 0;font-size:14px}
+  .info dt{font-family:var(--serif-ko);font-weight:700;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .info dt:first-child{margin-top:0}
+  .info dd{margin:4px 0 0;color:var(--ink-soft)}
 
   /* 마음 전하실 곳 */
-  details{border:1px solid var(--beige);border-radius:10px;margin-top:12px;text-align:left;background:#fff}
-  summary{list-style:none;padding:14px 18px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between}
+  .lead{font-size:14px;color:var(--ink-soft);margin:0 0 20px}
+  details{border-top:1px solid var(--line);text-align:left}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{list-style:none;padding:18px 4px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--sand)}
+  summary::after{content:"+";color:var(--sand-deep);font-family:var(--serif-en);font-size:18px;line-height:1}
   details[open] summary::after{content:"–"}
-  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--paper);font-size:13px}
-  .acct .btn{padding:6px 12px;min-height:34px;font-size:12px}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 18px;font-size:13px}
+  .acct .btn{padding:6px 14px;min-height:34px;font-size:12px}
 
-  footer{padding:56px 28px 72px;text-align:center;background:var(--paper)}
-  footer p{font-size:12px;color:var(--ink-soft);margin:18px 0 0}
+  /* 마지막 인사 — 귀여움 한 스푼 */
+  footer{padding:80px 32px 96px;text-align:center;background:var(--paper)}
+  footer .heart{color:#C9A592;display:block;margin:0 auto 18px}
+  footer .title{font-style:italic;font-size:34px}
+  footer p{font-size:13px;color:var(--ink-soft);margin:12px 0 32px}
 
-  .toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:rgba(90,74,63,.92);color:#fff;
-         padding:10px 18px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(59,49,42,.92);color:#fff;
+         padding:10px 18px;border-radius:2px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
 
-  /* 은은한 등장 */
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.1s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  /* 페이드만 */
+  .reveal{opacity:0;transition:opacity .9s ease}
+  .reveal.in{opacity:1}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transition:none}}
 </style>
 </head>
 <body>
@@ -115,41 +126,30 @@
 
   <!-- 표지 -->
   <section class="hero">
-    <p class="eyebrow" data-f="enNames" style="text-transform:none">our little fairy tale</p>
-    <div class="arch">
-      <svg class="frame" viewBox="0 0 274 357" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-        <path d="M6 351V137C6 65 65 6 137 6s131 59 131 131v214z"/>
-        <path d="M137 0l3 6-3 6-3-6z" fill="currentColor"/>
-        <circle cx="30" cy="70" r="1.6" fill="currentColor"/><circle cx="246" cy="62" r="1.6" fill="currentColor"/>
-        <path d="M252 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-        <path d="M18 36l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
-      </svg>
-      <div class="photo" data-photo="main">
-        <span>대표 사진 자리 · 11월 예정</span>
-      </div>
-    </div>
-    <p class="names"><span data-f="groom"></span><span class="and">&amp;</span><span data-f="bride"></span></p>
-    <p class="when" data-f="dateText"></p>
-    <p class="when" style="margin-top:0" data-f="venueShort"></p>
+    <div class="top"><span>THE WEDDING</span><span data-f="dateShort"></span></div>
+    <div class="photo" data-photo="main">Main photo · Nov.</div>
+    <p class="en" data-f="enNames"></p>
+    <p class="names"><span data-f="groom"></span><span class="dot">·</span><span data-f="bride"></span></p>
+    <p class="when" data-f="dateEn"></p>
+    <p class="where" data-f="dateText"></p>
+    <p class="where" style="margin-top:0" data-f="venueShort"></p>
   </section>
 
   <!-- 인사말 -->
   <section class="greeting reveal">
-    <svg class="deco" width="44" height="22" viewBox="0 0 44 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <path d="M22 11c-6-8-14-8-14-3s8 5 14 3c6 2 14 2 14-3s-8-5-14 3z"/><path d="M22 11l-5 10M22 11l5 10"/>
-    </svg>
-    <p class="eyebrow">invitation</p>
+    <p class="label">Invitation</p>
+    <p class="title">With Love</p>
     <h2>초대합니다</h2>
     <p data-f="greeting"></p>
     <div class="parents" data-f="parents"></div>
   </section>
 
+  <div class="divider" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 15C3 8 8 3 15 3c0 7-5 12-12 12zM3 15l7-7"/></svg></div>
+
   <!-- 달력 -->
   <section class="reveal">
-    <svg class="deco" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <path d="M13 2l2.6 7.4L23 13l-7.4 2.6L13 23l-2.6-7.4L3 13l7.4-3.6z"/>
-    </svg>
-    <p class="eyebrow">save the date</p>
+    <p class="label">Save the date</p>
+    <p class="title" data-f="monthEn">The Day</p>
     <h2 data-f="monthTitle">예식일</h2>
     <div class="cal" id="cal"></div>
     <p class="dday" id="dday"></p>
@@ -157,10 +157,8 @@
 
   <!-- 갤러리 -->
   <section class="gallery-sec reveal">
-    <svg class="deco" width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <circle cx="15" cy="9" r="3"/><path d="M15 6c0-4 5-5 5-1M15 6c0-4-5-5-5-1M18 9c4 0 5 5 1 5M12 9c-4 0-5 5-1 5M15 12v12M15 19c3-2 6-2 7 0M15 21c-3-2-6-2-7 0"/>
-    </svg>
-    <p class="eyebrow">gallery · jeju</p>
+    <p class="label">Gallery · Jeju</p>
+    <p class="title">Our Moments</p>
     <h2>우리의 순간</h2>
     <div class="feature" id="feature"></div>
     <div class="gallery" id="gallery"></div>
@@ -168,12 +166,12 @@
     <p class="note">사진은 11월 중순에 채워질 예정이에요.</p>
   </section>
 
+  <div class="divider" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><circle cx="9" cy="9" r="1.6"/><path d="M9 7.4C9 3 12 3 11.5 5.8M9 7.4C9 3 6 3 6.5 5.8M10.6 9c4.4 0 4.4 3 1.6 2.5M7.4 9c-4.4 0-4.4 3-1.6 2.5"/></svg></div>
+
   <!-- 오시는 길 -->
   <section class="reveal">
-    <svg class="deco" width="40" height="26" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <path d="M4 24h32M8 24V12l12-9 12 9v12M17 24v-7a3 3 0 016 0v7"/>
-    </svg>
-    <p class="eyebrow">location</p>
+    <p class="label">Location</p>
+    <p class="title">Directions</p>
     <h2>오시는 길</h2>
     <p class="venue" data-f="venueName"></p>
     <p class="addr" data-f="address"></p>
@@ -187,21 +185,20 @@
 
   <!-- 마음 전하실 곳 -->
   <section class="reveal">
-    <svg class="deco" width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <path d="M20 20S6 12 6 6.5A4.5 4.5 0 0120 5a4.5 4.5 0 0114 1.5C34 12 20 20 20 20z"/>
-    </svg>
-    <p class="eyebrow">with gratitude</p>
+    <p class="label">With gratitude</p>
+    <p class="title">Gift</p>
     <h2>마음 전하실 곳</h2>
-    <p style="font-size:14px;color:var(--ink-soft);margin:0 0 10px">참석이 어려우신 분들을 위해 기재했어요.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <p class="lead">참석이 어려우신 분들을 위해 기재했어요.<br>너그러운 마음으로 양해 부탁드립니다.</p>
     <div id="accounts"></div>
   </section>
 
   <footer class="reveal">
-    <svg class="deco" width="60" height="16" viewBox="0 0 60 16" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-      <path d="M2 8h20M38 8h20M30 2l1.6 4.4L36 8l-4.4 1.6L30 14l-1.6-4.4L24 8l4.4-1.6z"/>
+    <svg class="heart" width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+      <path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/>
     </svg>
-    <button class="btn" id="share" type="button">청첩장 주소 복사하기</button>
+    <p class="title">Thank you</p>
     <p>함께해 주셔서 감사합니다.</p>
+    <button class="btn" id="share" type="button">청첩장 주소 복사하기</button>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -245,12 +242,20 @@ const copy = (text, msg) => navigator.clipboard.writeText(text).then(() => toast
 const d = INFO.date ? new Date(INFO.date) : null;
 const W = ["일","월","화","수","목","금","토"];
 set("groom", val(INFO.groom, "신랑"));
-if (INFO.enNames) set("enNames", esc(INFO.enNames));
+if (INFO.enNames) set("enNames", INFO.enNames.split("♡").map(n => esc(n.trim().toLowerCase().replace(/\b\w/g, c => c.toUpperCase()))).join("<i>&amp;</i><br>"));
 set("bride", val(INFO.bride, "신부"));
 set("dateText", d
   ? `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()} ${W[d.getDay()]}요일 ${d.getHours() < 12 ? "오전" : "오후"} ${d.getHours() % 12 || 12}시${d.getMinutes() ? " " + d.getMinutes() + "분" : ""}`
   : TODO("날짜·시간"));
 set("venueShort", val(INFO.venueName, "예식장"));
+const EN_M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const EN_W = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const p2 = n => String(n).padStart(2, "0");
+if (d) {
+  set("dateShort", `${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())}`);
+  set("dateEn", `${d.getFullYear()} · ${p2(d.getMonth()+1)} · ${p2(d.getDate())} ${EN_W[d.getDay()]} ${d.getHours() % 12 || 12}:${p2(d.getMinutes())} ${d.getHours() < 12 ? "AM" : "PM"}`);
+  set("monthEn", EN_M[d.getMonth()]);
+} else set("dateEn", TODO("날짜·시간"));
 set("venueName", val(INFO.venueName, "예식장"));
 set("address", val(INFO.address, "주소"));
 set("greeting", INFO.greeting ? esc(INFO.greeting).replace(/\n/g, "<br>") : TODO("인사말"));
@@ -279,7 +284,7 @@ if (d) {
 }
 
 // 갤러리 (사진 전까지 자리 표시 9칸)
-const petal = `<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="2.5"/><path d="M11 8.5c0-5 4-5 4-2M11 8.5c0-5-4-5-4-2M13.5 11c5 0 5 4 2 4M8.5 11c-5 0-5 4-2 4"/></svg>`;
+const petal = "Photo";
 // 갤러리: 첫 장은 크게, 나머지는 세로 2열 그리드. 사진 전에는 자리 표시만.
 const pics = INFO.photos.gallery;
 const tile = (src, i) => src
