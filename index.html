@@ -332,7 +332,7 @@ const tile = (src, i) => src
   ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy"></div>`
   : `<div class="photo">${petal}</div>`;
 const SHOW = 8;  // 처음에 보이는 그리드 장수, 나머지는 "더 보기"
-const SLIDES = 5;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
+const SLIDES = 4;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
 const slides = pics.length ? pics.slice(0, SLIDES) : Array(3).fill("");
 const rest = pics.length ? pics.slice(SLIDES) : Array(6).fill("");
 document.getElementById("feature").innerHTML =
