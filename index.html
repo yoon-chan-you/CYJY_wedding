@@ -22,7 +22,6 @@
     --bg:#FFFFFF; --paper:#F7F6F4; --beige:#E6DCCF; --sand:#C8B6A0; --sand-deep:#8E8984;
     --ink:#333131; --ink-soft:#8A8785; --line:#E8E6E3;
     --serif-en:"Cormorant Garamond",serif; --serif-ko:"Nanum Myeongjo",serif;
-    --film:#0F0E0D; --film-ink:#F3EFE9; --film-soft:#9C958D;
   }
   *{box-sizing:border-box;font-variant-numeric:lining-nums}
   html{-webkit-text-size-adjust:100%}
@@ -41,30 +40,19 @@
   .divider::before,.divider::after{content:"";flex:1;max-width:96px;height:1px;background:var(--line)}
 
   /* 표지 */
-  /* 오프닝: 어두운 극장 화면에서 사진이 밝아지고, 위아래로 스크린 띠가 내려옴 */
-  .hero{padding:0 0 76px;background:var(--film);color:var(--film-ink)}
-  .hero .top{padding:36px 28px 26px;display:flex;justify-content:space-between;align-items:baseline}
-  .hero .top span{font-family:var(--serif-en);font-size:11px;letter-spacing:.34em;color:var(--film-soft)}
-  .hero .screen{position:relative}
-  .hero .screen::before,.hero .screen::after{content:"";position:absolute;left:0;right:0;height:0;background:var(--film);z-index:2;animation:bars 1.6s 2.2s cubic-bezier(.6,0,.2,1) forwards}
-  .hero .screen::before{top:0}.hero .screen::after{bottom:0}
-  @keyframes bars{to{height:8%}}
-  .hero .screen .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.12;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .hero .photo{background:#1c1a18;color:var(--film-soft)}
-  .credit{opacity:0;animation:creditIn 1.4s ease forwards}
-  @keyframes creditIn{from{opacity:0;letter-spacing:.5em}to{opacity:1}}
-  .hero .kicker{font-family:var(--serif-en);font-size:11px;letter-spacing:.42em;color:var(--film-soft);margin:44px 0 0;text-transform:uppercase}
+  .hero{padding:0 0 72px}
+  .hero .top{padding:40px 32px 28px;display:flex;justify-content:space-between;align-items:baseline}
+  .hero .top span{font-family:var(--serif-en);font-size:12px;letter-spacing:.3em;color:var(--sand-deep)}
   .hero .photo{aspect-ratio:3/4;position:relative}
   .hero .photo img{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
   .hero .photo img.on{opacity:1}
   .hero .en{font-family:var(--serif-en);font-weight:300;font-size:44px;line-height:1.05;margin:40px 0 0;letter-spacing:.01em}
   .hero .en i{font-weight:300;color:var(--sand);margin:0 .12em}
   .names{font-family:var(--serif-ko);font-size:16px;letter-spacing:.2em;margin:22px 0 0}
-  .names.big{font-size:25px;letter-spacing:.32em;margin-top:18px;font-weight:400}
-  .names .dot{color:var(--sand);margin:0 10px}
-  .when{margin:26px 0 0;font-family:var(--serif-en);font-size:15px;letter-spacing:.24em}
-  .where{margin:4px 0 0;font-size:12.5px;color:var(--film-soft);letter-spacing:.06em}
+  .names.big{font-size:26px;letter-spacing:.24em;margin-top:44px}
+  .names .dot{color:var(--sand);margin:0 12px}
+  .when{margin:28px 0 0;font-family:var(--serif-en);font-size:17px;letter-spacing:.14em}
+  .where{margin:4px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
 
   /* 사진 자리 */
   .photo{background:linear-gradient(170deg,#F4F1EC,#E9E3DA);display:flex;align-items:center;justify-content:center;
@@ -140,19 +128,7 @@
   .acct .btn{padding:6px 14px;min-height:34px;font-size:12px}
 
   /* 마지막 인사 — 귀여움 한 스푼 */
-  /* 엔딩: 극장 불이 꺼진 듯 어두운 화면에 크레딧이 한 줄씩 */
-  footer{padding:96px 32px 104px;text-align:center;background:var(--film);color:var(--film-ink)}
-  .credits{display:grid;gap:30px;margin:0 0 64px}
-  .credits div{display:grid;gap:6px}
-  .credits dt{font-family:var(--serif-en);font-size:11px;letter-spacing:.4em;color:var(--film-soft);text-transform:uppercase}
-  .credits dd{margin:0;font-family:var(--serif-ko);font-size:15px;letter-spacing:.14em;line-height:1.9}
-  .credits div{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-  footer.in .credits div{opacity:1;transform:none}
-  footer .title{color:var(--film-ink)}
-  footer p{color:var(--film-soft) !important}
-  footer .btn{border-color:#3A3633;color:var(--film-ink);background:transparent}
-  footer .btn:active{background:#1E1C1A}
-  footer .heart{color:var(--sand)}
+  footer{padding:80px 32px 96px;text-align:center;background:var(--paper)}
   .dog{width:96px;height:96px;margin:0 auto 6px;border-radius:50%;border:1px solid var(--line);padding:4px;background:var(--bg)}
   .dog .photo{width:100%;height:100%;border-radius:50%;font-size:10px;letter-spacing:.18em}
   .dog .photo img{border-radius:50%}
@@ -177,13 +153,9 @@
   .fx.in img{transform:scale(1);filter:none}
   /* 표지 사진은 처음 열 때 천천히 줌아웃 */
   /* 표지 사진은 보이는 동안 아주 천천히 다가오고, 여러 장이면 번갈아 스르륵 바뀜 */
-  .hero .photo img.on{animation:heroZoom 8s ease-out both}
-  .hero .photo img.on.first{animation:filmIn 2.6s ease-out both,heroZoom 8s ease-out both}
+  .hero .photo img.on{animation:heroZoom 7s ease-out both}
   @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-  @keyframes filmIn{from{opacity:0;filter:brightness(.25)}to{opacity:1;filter:none}}
   @media (prefers-reduced-motion:reduce){
-    .credit,.credits div{opacity:1;transform:none;animation:none;transition:none}
-    .hero .screen::before,.hero .screen::after{animation:none;height:8%}
     .reveal,.fx,.fx img{opacity:1;transform:none;filter:none;transition:none}
     .hero .photo img{animation:none}
   }
@@ -194,19 +166,18 @@
 
   <!-- 표지 -->
   <section class="hero">
-    <div class="top"><span>A WEDDING FILM</span><span data-f="dateShort"></span></div>
-    <div class="screen"><div class="photo" data-photo="main">Main photo</div><div class="grain"></div></div>
-    <p class="kicker credit" style="animation-delay:2.6s">Starring</p>
+    <div class="top"><span>THE WEDDING</span><span data-f="dateShort"></span></div>
+    <div class="photo" data-photo="main">Main photo · Nov.</div>
     <p class="en" data-f="enNames"></p>
-    <p class="names credit" style="animation-delay:3s"><span data-f="groom"></span><span class="dot">·</span><span data-f="bride"></span></p>
-    <p class="when credit" style="animation-delay:3.5s" data-f="dateEn"></p>
-    <p class="where credit" style="animation-delay:3.9s" data-f="dateText"></p>
-    <p class="where credit" style="margin-top:0;animation-delay:3.9s" data-f="venueShort"></p>
+    <p class="names"><span data-f="groom"></span><span class="dot">·</span><span data-f="bride"></span></p>
+    <p class="when" data-f="dateEn"></p>
+    <p class="where" data-f="dateText"></p>
+    <p class="where" style="margin-top:0" data-f="venueShort"></p>
   </section>
 
   <!-- 인사말 -->
   <section class="greeting reveal">
-    <p class="label">Scene 01 · Invitation</p>
+    <p class="label">Invitation</p>
     <p class="title">With Love</p>
     <h2>초대합니다</h2>
     <p data-f="greeting"></p>
@@ -217,7 +188,7 @@
 
   <!-- 달력 -->
   <section class="reveal">
-    <p class="label">Scene 02 · Save the date</p>
+    <p class="label">Save the date</p>
     <p class="title" data-f="monthEn">The Day</p>
     <h2 data-f="monthTitle">예식일</h2>
     <div class="cal" id="cal"></div>
@@ -226,7 +197,7 @@
 
   <!-- 갤러리 -->
   <section class="gallery-sec reveal">
-    <p class="label">Scene 03 · Jeju</p>
+    <p class="label">Gallery · Jeju</p>
     <p class="title">Our Moments</p>
     <h2>우리의 순간</h2>
     <div class="feature" id="feature"></div>
@@ -239,7 +210,7 @@
 
   <!-- 오시는 길 -->
   <section class="reveal">
-    <p class="label">Scene 04 · Location</p>
+    <p class="label">Location</p>
     <p class="title">Directions</p>
     <h2>오시는 길</h2>
     <p class="venue" data-f="venueName"></p>
@@ -254,7 +225,7 @@
 
   <!-- 마음 전하실 곳 -->
   <section class="reveal">
-    <p class="label">Scene 05 · With gratitude</p>
+    <p class="label">With gratitude</p>
     <p class="title">Gift</p>
     <h2>마음 전하실 곳</h2>
     <p class="lead">참석이 어려우신 분들을 위해 기재했어요.<br>너그러운 마음으로 양해 부탁드립니다.</p>
@@ -262,11 +233,8 @@
   </section>
 
   <footer class="reveal">
-    <dl class="credits" id="credits"></dl>
-    <div id="dogWrap" hidden>
-      <div class="dog" aria-hidden="true"><div class="photo" id="dogPhoto">Our dog</div></div>
-      <p class="dog-cap" id="dogCap"></p>
-    </div>
+    <div class="dog" aria-hidden="true"><div class="photo" id="dogPhoto">Our dog</div></div>
+    <p class="dog-cap" id="dogCap"></p>
     <svg class="heart" width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
       <path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/>
     </svg>
@@ -401,13 +369,13 @@ if (pics.length) document.querySelector(".gallery-sec .note").remove();
 const mains = [].concat(INFO.photos.main).filter(Boolean);
 if (mains.length) {
   const box = document.querySelector('[data-photo="main"]');
-  box.innerHTML = mains.map((src, i) => `<img src="${esc(src)}" alt=""${i ? "" : ' class="on first"'}>`).join("");
+  box.innerHTML = mains.map((src, i) => `<img src="${esc(src)}" alt=""${i ? "" : ' class="on"'}>`).join("");
   if (mains.length > 1) {
     let m = 0;
     setInterval(() => {
       if (document.visibilityState !== "visible") return;
       const imgs = box.querySelectorAll("img");
-      imgs[m].classList.remove("on", "first"); m = (m + 1) % imgs.length; imgs[m].classList.add("on");
+      imgs[m].classList.remove("on"); m = (m + 1) % imgs.length; imgs[m].classList.add("on");
     }, 5000);
   }
 }
@@ -460,18 +428,7 @@ document.getElementById("accounts").innerHTML = (INFO.accounts.length ? INFO.acc
 document.getElementById("accounts").onclick = e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "계좌번호를 복사했어요"); };
 
 // 우리 집 강아지
-if (INFO.dog.photo) { document.getElementById("dogPhoto").innerHTML = `<img src="${esc(INFO.dog.photo)}" alt="">`; document.getElementById("dogWrap").hidden = false; }
-
-// 엔딩 크레딧
-const gp = INFO.parents.find(p => p.side === "신랑") || {}, bp = INFO.parents.find(p => p.side === "신부") || {};
-const credits = [
-  ["Starring", `신랑 ${esc(INFO.groom)}<br>신부 ${esc(INFO.bride)}`],
-  ["With love from", `${esc(gp.father || "")} · ${esc(gp.mother || "")}<br>${esc(bp.father || "")} · ${esc(bp.mother || "")}`],
-  ["Location", esc(INFO.venueName)],
-  ["Premiere", d ? `${d.getFullYear()}. ${p2(d.getMonth()+1)}. ${p2(d.getDate())} ${EN_W[d.getDay()]} ${d.getHours() % 12 || 12}:${p2(d.getMinutes())} ${d.getHours() < 12 ? "AM" : "PM"}` : ""],
-];
-document.getElementById("credits").innerHTML = credits.map(([t, v], i) =>
-  `<div style="transition-delay:${.2 + i * .45}s"><dt>${t}</dt><dd>${v}</dd></div>`).join("");
+if (INFO.dog.photo) document.getElementById("dogPhoto").innerHTML = `<img src="${esc(INFO.dog.photo)}" alt="">`;
 document.getElementById("dogCap").innerHTML = INFO.dog.name ? `우리 집 막내 <b>${esc(INFO.dog.name)}</b>도 함께 인사드려요` : "우리 집 막내도 함께 인사드려요";
 
 document.getElementById("share").onclick = () => copy(location.href, "청첩장 주소를 복사했어요");
