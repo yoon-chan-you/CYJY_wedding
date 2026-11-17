@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FFFFFF; --paper:#F7F6F4; --beige:#E6DCCF; --sand:#C8B6A0; --sand-deep:#8E8984;
-    --ink:#333131; --ink-soft:#8A8785; --line:#E8E6E3;
+    --bg:#FFFFFF; --paper:#F7F6F4; --beige:#E6DCCF; --sand:#C8B6A0; --sand-deep:#7C7772;
+    --ink:#2E2C2B; --ink-soft:#6E6A67; --line:#E8E6E3;
     --serif-en:"Cormorant Garamond",serif; --serif-ko:"Nanum Myeongjo",serif;
   }
   *{box-sizing:border-box;font-variant-numeric:lining-nums}
@@ -28,23 +28,26 @@
   img,video{-webkit-user-drag:none;user-select:none}
   body{margin:0;background:#F2F1EF;color:var(--ink);
        font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
-       font-weight:300;line-height:1.85;font-size:15px;letter-spacing:-.005em}
+       font-weight:400;line-height:1.85;font-size:15px;letter-spacing:-.005em}
   .page{max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden;min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
   .backdrop{position:fixed;inset:-40px;z-index:-1;background:var(--backdrop) center/cover no-repeat;filter:blur(40px) brightness(1.1) saturate(.8);opacity:.45}
   section{padding:88px 32px;text-align:center}
-  .label{font-family:var(--serif-en);font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sand-deep);margin:0}
+  .label{font-family:var(--serif-en);font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sand-deep);margin:0}
   .title{font-family:var(--serif-en);font-weight:300;font-size:40px;line-height:1.1;margin:10px 0 6px;letter-spacing:.01em}
   h2{font-family:var(--serif-ko);font-weight:400;font-size:15px;color:var(--ink-soft);margin:0 0 40px;letter-spacing:.12em}
   .todo{color:var(--sand-deep);background:var(--paper);padding:0 6px;font-size:.92em}
 
   /* 구분선: 얇은 선 + 작은 잎 하나 */
   .divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--sand);padding:0 32px}
-  .divider::before,.divider::after{content:"";flex:1;max-width:96px;height:1px;background:var(--line)}
+  .divider::before,.divider::after{content:"";flex:1;max-width:72px;height:1px;background:var(--line)}
+  .divider img{width:110px;height:auto;opacity:.75;mix-blend-mode:multiply}
+  /* 종이 청첩장 손그림 */
+  .art{display:block;width:180px;max-width:60%;height:auto;margin:0 auto 22px;mix-blend-mode:multiply;opacity:.85}
 
   /* 표지 */
   .hero{padding:0 0 72px}
   .hero .top{padding:40px 32px 28px;display:flex;justify-content:space-between;align-items:baseline}
-  .hero .top span{font-family:var(--serif-en);font-size:12px;letter-spacing:.3em;color:var(--sand-deep)}
+  .hero .top span{font-family:var(--serif-en);font-size:13px;letter-spacing:.3em;color:var(--sand-deep)}
   .hero .photo{aspect-ratio:3/4;position:relative}
   .hero .photo img{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
   .hero .photo img.on{opacity:1}
@@ -54,7 +57,7 @@
   .names.big{font-size:26px;letter-spacing:.24em;margin-top:44px}
   .names .dot{color:var(--sand);margin:0 12px}
   .when{margin:28px 0 0;font-family:var(--serif-en);font-size:17px;letter-spacing:.14em}
-  .where{margin:4px 0 0;font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
+  .where{margin:4px 0 0;font-size:14px;color:var(--ink-soft);letter-spacing:.04em}
 
   /* 사진 자리 */
   .photo{background:linear-gradient(170deg,#F4F1EC,#E9E3DA);display:flex;align-items:center;justify-content:center;
@@ -76,9 +79,9 @@
   .parents b{font-family:var(--serif-ko);font-weight:700;margin-left:6px}
 
   /* 달력 */
-  .cal{max-width:300px;margin:0 auto;font-size:13px;font-family:var(--serif-en)}
+  .cal{max-width:300px;margin:0 auto;font-size:14px;font-family:var(--serif-en)}
   .cal table{width:100%;border-collapse:collapse;table-layout:fixed}
-  .cal th{font-weight:500;color:var(--ink-soft);padding:6px 0 12px;font-size:11px;letter-spacing:.1em;font-family:"Noto Sans KR",sans-serif}
+  .cal th{font-weight:500;color:var(--ink-soft);padding:6px 0 12px;font-size:12px;letter-spacing:.1em;font-family:"Noto Sans KR",sans-serif}
   .cal td{padding:6px 0;height:36px;font-size:16px}
   .cal th:first-child,.cal td:first-child{color:#B5A28C}
   .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;
@@ -113,7 +116,7 @@
   .lb .x{top:max(8px,env(safe-area-inset-top));right:4px}
   .lb .prev{left:0}.lb .next{right:0}
   .lb .count{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));color:#fff;font-size:13px;opacity:.7;font-family:var(--serif-en);letter-spacing:.1em}
-  .note{margin:20px 32px 0;font-size:12px;color:var(--ink-soft)}
+  .note{margin:20px 32px 0;font-size:13px;color:var(--ink-soft)}
 
   /* 영상 */
   .film-sec{padding-left:0;padding-right:0}
@@ -121,7 +124,7 @@
   .film video{width:100%;height:100%;object-fit:cover;display:block}
   .film .sound{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(255,255,255,.88);color:var(--ink);
                font:inherit;font-size:12px;padding:8px 14px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-  .film-cap{margin:16px 32px 0;font-size:12px;color:var(--ink-soft)}
+  .film-cap{margin:16px 32px 0;font-size:13px;color:var(--ink-soft)}
 
   /* 오시는 길 */
   .venue{font-family:var(--serif-ko);font-size:18px;margin:0}
@@ -129,7 +132,7 @@
   .mapimg{display:block;width:100%;height:auto;margin:0 0 24px}
   .realmap{position:relative;aspect-ratio:4/3;background:var(--paper);margin:0 0 12px;overflow:hidden}
   .realmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
-  .realmap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-soft)}
+  .realmap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft)}
   .maps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
        background:transparent;color:var(--ink);border-radius:2px;padding:10px 12px;font:inherit;font-size:13px;
@@ -148,21 +151,21 @@
   summary::-webkit-details-marker{display:none}
   summary::after{content:"+";color:var(--sand-deep);font-family:var(--serif-en);font-size:18px;line-height:1}
   details[open] summary::after{content:"–"}
-  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 18px;font-size:13px}
-  .acct .btn{padding:6px 14px;min-height:34px;font-size:12px}
+  .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 18px;font-size:14px}
+  .acct .btn{padding:6px 14px;min-height:34px;font-size:13px}
 
   /* 캘린더에 추가 */
   .addcal{display:flex;justify-content:center;gap:6px;margin-top:22px;flex-wrap:wrap}
-  .addcal .btn{font-size:12px;min-height:38px;padding:8px 16px}
+  .addcal .btn{font-size:13px;min-height:38px;padding:8px 16px}
 
   /* 연락하기 */
   .contacts{display:grid;gap:0;text-align:left}
   .contact{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4px;border-top:1px solid var(--line);font-size:14px}
   .contact:last-child{border-bottom:1px solid var(--line)}
-  .contact small{color:var(--ink-soft);font-size:12px;margin-right:6px}
+  .contact small{color:var(--ink-soft);font-size:13px;margin-right:6px}
   .contact .acts{display:flex;gap:6px}
-  .contact .btn{min-height:36px;padding:6px 14px;font-size:12px}
-  .contact-group{margin-top:28px;font-family:var(--serif-en);font-size:12px;letter-spacing:.24em;color:var(--sand-deep);text-transform:uppercase;text-align:center;margin-bottom:10px}
+  .contact .btn{min-height:36px;padding:6px 14px;font-size:13px}
+  .contact-group{margin-top:28px;font-family:var(--serif-en);font-size:13px;letter-spacing:.24em;color:var(--sand-deep);text-transform:uppercase;text-align:center;margin-bottom:10px}
 
   /* 방명록 */
   .gb-form{display:grid;gap:8px;text-align:left}
@@ -175,9 +178,9 @@
   .gb-list li{padding:16px 4px;border-top:1px solid var(--line)}
   .gb-list li:last-child{border-bottom:1px solid var(--line)}
   .gb-list b{font-weight:500;font-size:14px}
-  .gb-list time{font-size:11px;color:var(--ink-soft);margin-left:8px}
+  .gb-list time{font-size:12px;color:var(--ink-soft);margin-left:8px}
   .gb-list p{margin:6px 0 0;font-size:14px;color:var(--ink-soft);white-space:pre-wrap;word-break:break-word}
-  .gb-empty{margin-top:24px;font-size:13px;color:var(--ink-soft)}
+  .gb-empty{margin-top:24px;font-size:14px;color:var(--ink-soft)}
   footer .shares{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 
   /* 마지막 인사 — 귀여움 한 스푼 */
@@ -185,10 +188,10 @@
   .dog{width:96px;height:96px;margin:0 auto 6px;border-radius:50%;border:1px solid var(--line);padding:4px;background:var(--bg)}
   .dog .photo{width:100%;height:100%;border-radius:50%;font-size:10px;letter-spacing:.18em}
   .dog .photo img{border-radius:50%}
-  .dog-cap{font-size:12px;color:var(--ink-soft);margin:10px 0 0 !important}
+  .dog-cap{font-size:13px;color:var(--ink-soft);margin:10px 0 0 !important}
   footer .heart{color:var(--sand);display:block;margin:22px auto 14px}
   footer .title{font-style:italic;font-size:34px}
-  footer p{font-size:13px;color:var(--ink-soft);margin:12px 0 32px}
+  footer p{font-size:14px;color:var(--ink-soft);margin:12px 0 32px}
 
   .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(51,49,49,.92);color:#fff;
          padding:10px 18px;border-radius:2px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -200,8 +203,8 @@
 
   /* 사진: 스크롤하면 아래에서 떠오르며 선명해지고, 안쪽 사진은 살짝 줌아웃 */
   .photo{overflow:hidden}
-  .fx{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
-  .fx img{transform:scale(1.12);filter:blur(6px) saturate(.9);transition:transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1.2s ease;transition-delay:var(--delay,0s)}
+  .fx{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--delay,0s)}
+  .fx img{transform:scale(1.05);filter:blur(2px);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .7s ease;transition-delay:var(--delay,0s)}
   .fx.in{opacity:1;transform:none}
   .fx.in img{transform:scale(1);filter:none}
   /* 표지 사진은 처음 열 때 천천히 줌아웃 */
@@ -238,7 +241,7 @@
     <div class="parents" data-f="parents"></div>
   </section>
 
-  <div class="divider" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 15C3 8 8 3 15 3c0 7-5 12-12 12zM3 15l7-7"/></svg></div>
+  <div class="divider" aria-hidden="true"><img src="vine.png" alt=""></div>
 
   <!-- 달력 -->
   <section class="reveal">
@@ -276,7 +279,7 @@
     <p class="film-cap">화면을 누르면 처음부터 소리와 함께 볼 수 있어요.</p>
   </section>
 
-  <div class="divider" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1"><circle cx="9" cy="9" r="1.6"/><path d="M9 7.4C9 3 12 3 11.5 5.8M9 7.4C9 3 6 3 6.5 5.8M10.6 9c4.4 0 4.4 3 1.6 2.5M7.4 9c-4.4 0-4.4 3-1.6 2.5"/></svg></div>
+  <div class="divider" aria-hidden="true"><img src="vine.png" alt=""></div>
 
   <!-- 오시는 길 -->
   <section class="reveal">
@@ -329,11 +332,11 @@
   </section>
 
   <footer class="reveal">
-    <div class="dog" aria-hidden="true"><div class="photo" id="dogPhoto">Our dog</div></div>
-    <p class="dog-cap" id="dogCap"></p>
-    <svg class="heart" width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
-      <path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/>
-    </svg>
+    <img class="art" src="art.png" alt="신랑·신부와 고양이 셋이 함께 있는 손그림">
+    <div id="dogWrap" hidden>
+      <div class="dog" aria-hidden="true"><div class="photo" id="dogPhoto">Our dog</div></div>
+      <p class="dog-cap" id="dogCap"></p>
+    </div>
     <p class="title">Thank you</p>
     <p>함께해 주셔서 감사합니다.</p>
     <div class="shares">
@@ -577,7 +580,7 @@ document.getElementById("accounts").innerHTML = (INFO.accounts.length ? INFO.acc
 document.getElementById("accounts").onclick = e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "계좌번호를 복사했어요"); };
 
 // 우리 집 강아지
-if (INFO.dog.photo) document.getElementById("dogPhoto").innerHTML = `<img src="${esc(INFO.dog.photo)}" alt="">`;
+if (INFO.dog.photo) { document.getElementById("dogPhoto").innerHTML = `<img src="${esc(INFO.dog.photo)}" alt="">`; document.getElementById("dogWrap").hidden = false; }
 document.getElementById("dogCap").innerHTML = INFO.dog.name ? `우리 집 막내 <b>${esc(INFO.dog.name)}</b>도 함께 인사드려요` : "우리 집 막내도 함께 인사드려요";
 
 // 캘린더에 추가: 아이폰·갤럭시 기본 캘린더(.ics 파일)와 구글 캘린더
@@ -652,7 +655,7 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 const fxEls = [document.getElementById("feature"), ...document.querySelectorAll(".gallery .photo")];
 fxEls.forEach((el, i) => {
   el.classList.add("fx");
-  if (i) el.style.setProperty("--delay", `${(i - 1) % 2 * .15}s`);
+  if (i) el.style.setProperty("--delay", `${(i - 1) % 2 * .1}s`);
 });
 // 화면 아래 92% 선을 넘은 사진은 등장 (빠르게 지나쳐도 빠짐없이)
 let ticking = false;
