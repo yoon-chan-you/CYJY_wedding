@@ -28,13 +28,13 @@
   img,video{-webkit-user-drag:none;user-select:none}
   body{margin:0;background:#F2F1EF;color:var(--ink);
        font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
-       font-weight:400;line-height:1.85;font-size:15px;letter-spacing:-.005em}
+       font-weight:400;line-height:1.7;font-size:15px;letter-spacing:-.005em}
   .page{max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden;min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
   .backdrop{position:fixed;inset:-40px;z-index:-1;background:var(--backdrop) center/cover no-repeat;filter:blur(40px) brightness(1.1) saturate(.8);opacity:.45}
-  section{padding:88px 32px;text-align:center}
+  section{padding:52px 28px;text-align:center}
   .label{font-family:var(--serif-en);font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sand-deep);margin:0}
-  .title{font-family:var(--serif-en);font-weight:300;font-size:40px;line-height:1.1;margin:10px 0 6px;letter-spacing:.01em}
-  h2{font-family:var(--serif-ko);font-weight:400;font-size:15px;color:var(--ink-soft);margin:0 0 40px;letter-spacing:.12em}
+  .title{font-family:var(--serif-en);font-weight:300;font-size:38px;line-height:1.1;margin:8px 0 4px;letter-spacing:.01em}
+  h2{font-family:var(--serif-ko);font-weight:400;font-size:15px;color:var(--ink-soft);margin:0 0 28px;letter-spacing:.12em}
   .todo{color:var(--sand-deep);background:var(--paper);padding:0 6px;font-size:.92em}
 
   /* 구분선: 얇은 선 + 작은 잎 하나 */
@@ -42,10 +42,12 @@
   .divider::before,.divider::after{content:"";flex:1;max-width:72px;height:1px;background:var(--line)}
   .divider img{width:110px;height:auto;opacity:.75;mix-blend-mode:multiply}
   /* 종이 청첩장 손그림 */
-  .art{display:block;width:180px;max-width:60%;height:auto;margin:0 auto 22px;mix-blend-mode:multiply;opacity:.85}
+  .art{display:block;width:180px;max-width:60%;height:auto;margin:0 auto 22px;mix-blend-mode:multiply;opacity:.85;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-composite:intersect}
 
   /* 표지 */
-  .hero{padding:0 0 72px}
+  .hero{padding:0 0 56px}
   .hero .top{padding:40px 32px 28px;display:flex;justify-content:space-between;align-items:baseline}
   .hero .top span{font-family:var(--serif-en);font-size:13px;letter-spacing:.3em;color:var(--sand-deep)}
   .hero .photo{aspect-ratio:3/4;position:relative}
@@ -74,8 +76,8 @@
   .photo img,.lb img,.film video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 
   /* 인사말 */
-  .greeting [data-f="greeting"]{margin:0;font-family:var(--serif-ko);font-size:15px;line-height:2.25}
-  .parents{margin-top:52px;padding-top:32px;border-top:1px solid var(--line);font-size:14px;line-height:2.2}
+  .greeting [data-f="greeting"]{margin:0;font-family:var(--serif-ko);font-size:15px;line-height:1.95}
+  .parents{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;line-height:1.9}
   .parents b{font-family:var(--serif-ko);font-weight:700;margin-left:6px}
 
   /* 달력 */
@@ -86,7 +88,7 @@
   .cal th:first-child,.cal td:first-child{color:#B5A28C}
   .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;
             border:1px solid var(--ink);color:var(--ink);font-weight:500}
-  .dday{margin-top:32px;font-size:14px;color:var(--ink-soft)}
+  .dday{margin-top:22px;font-size:14px;color:var(--ink-soft)}
   .dday b{font-family:var(--serif-en);font-size:20px;color:var(--ink);font-weight:500}
 
   /* 갤러리 — 사진이 주인공 */
@@ -138,10 +140,10 @@
        background:transparent;color:var(--ink);border-radius:2px;padding:10px 12px;font:inherit;font-size:13px;
        text-decoration:none;cursor:pointer;min-height:44px}
   .btn:active{background:var(--paper)}
-  .info{text-align:left;margin:40px 0 0;font-size:14px}
+  .info{text-align:left;margin:28px 0 0;font-size:14px}
   .info dt{font-family:var(--serif-ko);font-weight:700;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
   .info dt:first-child{margin-top:0}
-  .notice{margin-top:36px;padding:20px 18px;background:var(--paper);font-size:14px;color:var(--ink-soft);line-height:1.9}
+  .notice{margin-top:24px;padding:20px 18px;background:var(--paper);font-size:14px;color:var(--ink-soft);line-height:1.9}
   .notice p{margin:0}
   .notice p + p{margin-top:10px}
   .info dd{margin:4px 0 0;color:var(--ink-soft)}
@@ -187,7 +189,7 @@
   footer .shares{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 
   /* 마지막 인사 — 귀여움 한 스푼 */
-  footer{padding:80px 32px 96px;text-align:center;background:var(--paper)}
+  footer{padding:60px 28px 72px;text-align:center;background:var(--paper)}
   .dog{width:96px;height:96px;margin:0 auto 6px;border-radius:50%;border:1px solid var(--line);padding:4px;background:var(--bg)}
   .dog .photo{width:100%;height:100%;border-radius:50%;font-size:10px;letter-spacing:.18em}
   .dog .photo img{border-radius:50%}
@@ -481,10 +483,13 @@ const markSlide = () => {
 };
 const goSlide = i => slider.scrollTo({ left: ((i + slides.length) % slides.length) * slider.clientWidth });
 slider.addEventListener("scroll", () => requestAnimationFrame(markSlide), { passive: true });
-dots.forEach((d, i) => d.onclick = () => goSlide(i));
+// 손으로 넘기거나 점을 누르면 자동 넘김 시간을 처음부터 다시 셈
+let autoTimer;
+const startAuto = () => { clearInterval(autoTimer); autoTimer = setInterval(() => { if (!paused && document.visibilityState === "visible") goSlide(slideIdx + 1); }, 4500); };
+dots.forEach((d, i) => d.onclick = () => { goSlide(i); startAuto(); });
 ["touchstart", "pointerdown", "mouseenter"].forEach(ev => slider.addEventListener(ev, () => paused = true, { passive: true }));
-["touchend", "mouseleave"].forEach(ev => slider.addEventListener(ev, () => setTimeout(() => paused = false, 3000), { passive: true }));
-setInterval(() => { if (!paused && document.visibilityState === "visible") goSlide(slideIdx + 1); }, 4500);
+["touchend", "mouseleave"].forEach(ev => slider.addEventListener(ev, () => { startAuto(); setTimeout(() => paused = false, 3000); }, { passive: true }));
+startAuto();
 markSlide();
 
 const more = document.getElementById("more");
@@ -604,10 +609,16 @@ if (d) {
   const end = new Date(d.getTime() + 2 * 36e5);
   const z = t => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const title = `${INFO.groom} ♡ ${INFO.bride} 결혼식`;
-  document.getElementById("calGoogle").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  const cg = document.getElementById("calGoogle"), ci = document.getElementById("calIcs");
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ci && cg) {
+    if (isIOS) { ci.textContent = "아이폰 캘린더에 추가"; cg.textContent = "구글 캘린더"; }
+    else { cg.textContent = "캘린더에 추가"; ci.remove(); }
+  }
+  if (cg) cg.href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + `&text=${encodeURIComponent(title)}&dates=${z(d)}/${z(end)}`
     + `&location=${encodeURIComponent(INFO.venueName + ", " + INFO.address)}&details=${encodeURIComponent(INFO.siteUrl)}`;
-} else document.querySelector(".addcal").remove();
+} else document.querySelector(".addcal")?.remove();
 
 // 연락하기: 전화·문자
 const cs = (INFO.contacts || []).filter(c => c.phone);
