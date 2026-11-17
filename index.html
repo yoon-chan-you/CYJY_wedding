@@ -42,9 +42,9 @@
   .divider::before,.divider::after{content:"";flex:1;max-width:72px;height:1px;background:var(--line)}
   .divider img{width:110px;height:auto;opacity:.75;mix-blend-mode:multiply}
   /* 종이 청첩장 손그림 */
-  .art{display:block;width:180px;max-width:60%;height:auto;margin:0 auto 22px;mix-blend-mode:multiply;opacity:.85;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);mask-composite:intersect}
+  .art-box{position:relative;width:210px;max-width:66%;margin:0 auto 44px}
+  .art-box svg{position:absolute;left:50%;top:-4%;width:96%;height:auto;transform:translateX(-50%);color:var(--sand);opacity:.7}
+  .art{position:relative;display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:.85}
 
   /* 표지 */
   .hero{padding:0 0 56px}
@@ -338,7 +338,10 @@
   </section>
 
   <footer class="reveal">
-    <img class="art" src="art.png" alt="신랑·신부와 고양이 셋이 함께 있는 손그림">
+    <div class="art-box">
+      <svg viewBox="0 0 200 180" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M100 172C62 140 8 106 8 58 8 28 30 8 56 8c20 0 34 12 44 28C110 20 124 8 144 8c26 0 48 20 48 50 0 48-54 82-92 114z"/></svg>
+      <img class="art" src="art.png" alt="신랑·신부와 고양이 셋이 함께 있는 손그림">
+    </div>
     <div id="dogWrap" hidden>
       <div class="dog" aria-hidden="true"><div class="photo" id="dogPhoto">Our dog</div></div>
       <p class="dog-cap" id="dogCap"></p>
@@ -396,7 +399,7 @@ const INFO = {
     { side: "신부측", role: "신부", name: "백제윤", phone: "010-3500-1308" },
   ],
   // 안내 사항 (오시는 길 아래에 나와요)
-  notices: ["축하 화환은 정중히 사양합니다.\n보내 주시는 마음만 감사히 받겠습니다."],
+  notices: [],
   // 방명록 저장 주소 (구글 시트 Apps Script 웹앱 주소). 비우면 방명록이 숨겨져요
   guestbookUrl: "",
   // 카카오톡 공유: 카카오 개발자 JavaScript 키. 비우면 버튼이 숨겨져요
