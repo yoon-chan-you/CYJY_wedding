@@ -127,7 +127,7 @@
   /* 영상 */
   .film-sec{padding-left:0;padding-right:0}
   .film{position:relative;aspect-ratio:16/9;background:var(--paper)}
-  .film video{width:100%;height:100%;object-fit:cover;display:block}
+  .film video{width:100%;height:100%;object-fit:cover;display:block;background:var(--paper)}
   .film .sound{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(255,255,255,.88);color:var(--ink);
                font:inherit;font-size:12px;padding:8px 14px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
   .film-cap{margin:16px 32px 0;font-size:13px;color:var(--ink-soft)}
@@ -292,7 +292,7 @@
     <p class="title">Our Film</p>
     <h2>제주에서의 하루</h2>
     <div class="film">
-      <video id="film" muted loop playsinline preload="metadata"></video>
+      <video id="film" muted loop playsinline preload="auto"></video>
       <button class="sound" id="sound" type="button" aria-pressed="false">소리 켜기</button>
     </div>
     <p class="film-cap">화면을 누르면 처음부터 소리와 함께 볼 수 있어요.</p>
@@ -562,7 +562,11 @@ if (INFO.video && INFO.video.src) {
   const sec = document.getElementById("filmSec"), v = document.getElementById("film"), snd = document.getElementById("sound");
   v.src = INFO.video.src; if (INFO.video.poster) v.poster = INFO.video.poster;
   sec.hidden = false;
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .4 }).observe(v);
+  // 40% 넘게 보이면 재생, 화면에서 완전히 사라졌을 때만 멈춤 (경계에서 재생·멈춤이 반복되며 깜빡이지 않게)
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio >= .4) { if (v.paused) v.play().catch(() => {}); }
+    else if (!e.isIntersecting && !v.paused) v.pause();
+  }), { threshold: [0, .4] }).observe(v);
   const setSound = on => { v.muted = !on; snd.textContent = on ? "소리 끄기" : "소리 켜기"; snd.setAttribute("aria-pressed", on); };
   snd.onclick = e => { e.stopPropagation(); setSound(v.muted); v.play().catch(() => {}); };
   v.onclick = () => { v.currentTime = 0; setSound(true); v.play().catch(() => {}); };
