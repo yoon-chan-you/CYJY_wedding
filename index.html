@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>윤찬유 ♡ 백제윤 결혼합니다</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="2027년 1월 30일 토요일 오후 5시 10분 · JK아트컨벤션 4층 엠버루체홀">
@@ -24,7 +24,8 @@
     --serif-en:"Cormorant Garamond",serif; --serif-ko:"Nanum Myeongjo",serif;
   }
   *{box-sizing:border-box;font-variant-numeric:lining-nums}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
+  img,video{-webkit-user-drag:none;user-select:none}
   body{margin:0;background:#F2F1EF;color:var(--ink);
        font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
        font-weight:300;line-height:1.85;font-size:15px;letter-spacing:-.005em}
@@ -89,7 +90,6 @@
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 6px}
   .gallery .photo{aspect-ratio:3/4}
   .gallery .photo.hide{display:none}
-  .photo[data-i]{cursor:zoom-in}
   .more{margin-top:28px;padding:10px 32px}
   [hidden]{display:none !important}
   .lb{position:fixed;inset:0;background:rgba(24,24,24,.95);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
@@ -408,8 +408,9 @@ if (mains.length) {
   }
 }
 
-// 사진 크게 보기 (좌우 넘기기)
-if (pics.length) {
+// 사진 크게 보기 (좌우 넘기기) — 지금은 꺼 둠. 켜려면 ALLOW_ZOOM = true
+const ALLOW_ZOOM = false;
+if (ALLOW_ZOOM && pics.length) {
   const lb = document.createElement("div");
   lb.className = "lb";
   lb.innerHTML = `<img alt=""><button class="x" aria-label="닫기">×</button><button class="prev" aria-label="이전">‹</button><button class="next" aria-label="다음">›</button><span class="count"></span>`;
@@ -446,6 +447,14 @@ if (INFO.video && INFO.video.src) {
   const setSound = on => { v.muted = !on; snd.textContent = on ? "소리 끄기" : "소리 켜기"; snd.setAttribute("aria-pressed", on); };
   snd.onclick = e => { e.stopPropagation(); setSound(v.muted); v.play().catch(() => {}); };
   v.onclick = () => { v.currentTime = 0; setSound(true); v.play().catch(() => {}); };
+}
+
+// 두 손가락 확대·두 번 탭 확대 막기 (아이폰 사파리는 viewport 설정을 무시해서 따로 막음)
+if (!ALLOW_ZOOM) {
+  ["gesturestart", "gesturechange"].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+  document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  let lastTap = 0;
+  document.addEventListener("touchend", e => { const now = Date.now(); if (now - lastTap < 300) e.preventDefault(); lastTap = now; }, { passive: false });
 }
 
 // 지도 링크
