@@ -141,6 +141,9 @@
   .info{text-align:left;margin:40px 0 0;font-size:14px}
   .info dt{font-family:var(--serif-ko);font-weight:700;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
   .info dt:first-child{margin-top:0}
+  .notice{margin-top:36px;padding:20px 18px;background:var(--paper);font-size:14px;color:var(--ink-soft);line-height:1.9}
+  .notice p{margin:0}
+  .notice p + p{margin-top:10px}
   .info dd{margin:4px 0 0;color:var(--ink-soft)}
 
   /* 마음 전하실 곳 */
@@ -297,6 +300,7 @@
       <button class="btn" id="copyAddr" type="button">주소 복사</button>
     </div>
     <dl class="info" id="transport"></dl>
+    <div class="notice" id="notices" hidden></div>
   </section>
 
   <!-- 연락하기 (번호가 있을 때만 보임) -->
@@ -381,11 +385,16 @@ const INFO = {
     ] },
   ],
   dog: { name: "", photo: "" },   // 우리 집 강아지 — 사진 경로만 넣으면 마지막 인사에 동그랗게 나와요
-  photos: { main: [], gallery: [] },
-  video: { src: "", poster: "" },
+  photos: { main: ["photos/01.webp", "photos/02.webp"], gallery: ["photos/06.webp","photos/04.webp","photos/03.webp","photos/05.webp","photos/01.webp","photos/02.webp","photos/08.webp","photos/07.webp"] },
+  video: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" },
   watermark: "CY ♡ JY",
   // 연락하기: 번호를 넣은 사람만 보여요. 예: { side: "신랑측", role: "신랑", name: "윤찬유", phone: "010-0000-0000" }
-  contacts: [],
+  contacts: [
+    { side: "신랑측", role: "신랑", name: "윤찬유", phone: "010-9587-2488" },
+    { side: "신부측", role: "신부", name: "백제윤", phone: "010-3500-1308" },
+  ],
+  // 안내 사항 (오시는 길 아래에 나와요)
+  notices: ["축하 화환은 정중히 사양합니다.\n보내 주시는 마음만 감사히 받겠습니다."],
   // 방명록 저장 주소 (구글 시트 Apps Script 웹앱 주소). 비우면 방명록이 숨겨져요
   guestbookUrl: "",
   // 카카오톡 공유: 카카오 개발자 JavaScript 키. 비우면 버튼이 숨겨져요
@@ -569,6 +578,13 @@ document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.add
 document.getElementById("transport").innerHTML = INFO.transport.length
   ? INFO.transport.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.desc)}</dd>`).join("")
   : `<dt>교통·주차</dt><dd>${TODO("안내")}</dd>`;
+
+// 안내 사항
+if ((INFO.notices || []).length) {
+  const n = document.getElementById("notices");
+  n.innerHTML = INFO.notices.map(t => `<p>${esc(t).replace(/\n/g, "<br>")}</p>`).join("");
+  n.hidden = false;
+}
 
 // 계좌
 document.getElementById("accounts").innerHTML = (INFO.accounts.length ? INFO.accounts
