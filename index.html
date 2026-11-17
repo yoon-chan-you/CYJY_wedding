@@ -59,6 +59,8 @@
   .photo{background:linear-gradient(170deg,#F4F1EC,#E9E3DA);display:flex;align-items:center;justify-content:center;
          color:var(--sand-deep);font-family:var(--serif-en);font-size:12px;letter-spacing:.24em;width:100%;text-transform:uppercase}
   .photo img{width:100%;height:100%;object-fit:cover}
+  /* 우리 사진·영상: 꾹 눌러 저장·끌어가기 막기 (약도는 그대로 저장 가능) */
+  .photo img,.lb img,.film video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 
   /* 인사말 */
   .greeting [data-f="greeting"]{margin:0;font-family:var(--serif-ko);font-size:15px;line-height:2.25}
@@ -90,6 +92,7 @@
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 6px}
   .gallery .photo{aspect-ratio:3/4}
   .gallery .photo.hide{display:none}
+  .photo[data-i]{cursor:pointer}
   .more{margin-top:28px;padding:10px 32px}
   [hidden]{display:none !important}
   .lb{position:fixed;inset:0;background:rgba(24,24,24,.95);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
@@ -114,6 +117,7 @@
   /* 오시는 길 */
   .venue{font-family:var(--serif-ko);font-size:18px;margin:0}
   .addr{font-size:14px;color:var(--ink-soft);margin:6px 0 28px}
+  .mapimg{display:block;width:100%;height:auto;margin:0 0 24px}
   .maps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
        background:transparent;color:var(--ink);border-radius:2px;padding:10px 12px;font:inherit;font-size:13px;
@@ -235,6 +239,7 @@
     <h2>오시는 길</h2>
     <p class="venue" data-f="venueName"></p>
     <p class="addr" data-f="address"></p>
+    <img class="mapimg" src="map.png" alt="문래역 5번 출구에서 JK아트컨벤션까지 도보 약 5분(300m), 셔틀은 문래역 4번 출구에서 타요">
     <div class="maps">
       <a class="btn" id="naver" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn" id="kakao" target="_blank" rel="noopener">카카오맵</a>
@@ -408,9 +413,10 @@ if (mains.length) {
   }
 }
 
-// 사진 크게 보기 (좌우 넘기기) — 지금은 꺼 둠. 켜려면 ALLOW_ZOOM = true
-const ALLOW_ZOOM = false;
-if (ALLOW_ZOOM && pics.length) {
+// 사진 누르면 크게 보기 (좌우 넘기기)
+const LIGHTBOX = true;
+const BLOCK_PINCH = true;  // 두 손가락·두 번 탭 확대는 막음
+if (LIGHTBOX && pics.length) {
   const lb = document.createElement("div");
   lb.className = "lb";
   lb.innerHTML = `<img alt=""><button class="x" aria-label="닫기">×</button><button class="prev" aria-label="이전">‹</button><button class="next" aria-label="다음">›</button><span class="count"></span>`;
@@ -450,12 +456,16 @@ if (INFO.video && INFO.video.src) {
 }
 
 // 두 손가락 확대·두 번 탭 확대 막기 (아이폰 사파리는 viewport 설정을 무시해서 따로 막음)
-if (!ALLOW_ZOOM) {
+if (BLOCK_PINCH) {
   ["gesturestart", "gesturechange"].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
   document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
   let lastTap = 0;
   document.addEventListener("touchend", e => { const now = Date.now(); if (now - lastTap < 300) e.preventDefault(); lastTap = now; }, { passive: false });
 }
+
+// 우리 사진·영상은 길게 눌렀을 때 저장 메뉴가 안 뜨게 (약도는 제외)
+document.addEventListener("contextmenu", e => { if (e.target.closest(".photo, .lb, .film")) e.preventDefault(); });
+document.addEventListener("dragstart", e => { if (e.target.closest(".photo, .lb, .film")) e.preventDefault(); });
 
 // 지도 링크
 const q = encodeURIComponent(INFO.address || INFO.venueName || "");
