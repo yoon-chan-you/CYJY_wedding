@@ -18,7 +18,7 @@ DTSTAMP:20261117T000000Z
 DTSTART;TZID=Asia/Seoul:20270130T171000
 DTEND;TZID=Asia/Seoul:20270130T191000
 SUMMARY:윤찬유 ♡ 백제윤 결혼식
-LOCATION:JK아트컨벤션 4층 엠버루체홀\, 서울 영등포구 문래로 164 SK리더스뷰
+LOCATION:JK아트컨벤션 4층 엠버루체홀\, 서울 영등포구 문래로 164 SK리더스뷰 4층
 DESCRIPTION:https://yoon-chan-you.github.io/CYJY_wedding/
 BEGIN:VALARM
 TRIGGER:-P1D

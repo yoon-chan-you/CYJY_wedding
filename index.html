@@ -403,16 +403,19 @@ const INFO = {
   enNames: "",              // 영문 이름 (비우면 표지에서 빠지고 한글 이름이 크게 나와요)
   date: "2027-01-30T17:10", // 예식 일시
   venueName: "JK아트컨벤션 4층 엠버루체홀",
-  address: "서울 영등포구 문래로 164 SK리더스뷰",
+  address: "서울 영등포구 문래로 164 SK리더스뷰 4층",
+  copyAddress: "서울 영등포구 문래로 164 SK리더스뷰 4층 JK아트컨벤션",   // 주소 복사 버튼으로 복사되는 글 (네이버 지도 장소 주소와 같게)
   greeting: "2279일,\n온 마음을 다해 서로를 아끼고\n사랑해 온 날들이 모여\n이제는 서로의 하루가, 삶이 되려고 합니다.\n\n평생을 함께하기로 약속하는 자리에\n귀한 걸음으로 함께해 주시면 감사하겠습니다.",
   parents: [                // 혼주 표기
     { side: "신랑", father: "윤세균", mother: "김숙자", order: "아들", photo: "photos/p16.webp" },
     { side: "신부", father: "백현기", mother: "이정희", order: "딸", photo: "photos/p18.webp", zoom: { width: 170.9, left: -33.4, top: -17.7 } },   // p18 = 새 신부 사진, 기존 p11과 얼굴 위치, 크기 같게
   ],
   transport: [              // 교통·주차 안내
-    { title: "지하철", desc: "2호선 문래역 5번 출구, 직진 300m (도보 약 5분)" },
-    { title: "셔틀버스", desc: "문래역 4번 출구 뒤편에서 운행" },
-    { title: "주차", desc: "건물 내 주차장 이용 가능" },
+    { title: "지하철", desc: "2호선 문래역 5번 출구에서 앞으로 직진 300m (도보 약 5분)" },
+    { title: "셔틀버스", desc: "2호선 문래역 4번 출구 뒤쪽에서 운행" },
+    { title: "버스", desc: "문래역 정류장 하차 (6211, 6625, 641, 영등포12)" },
+    { title: "자가용", desc: "내비게이션에 'JK아트컨벤션' 또는 '문래동 SK리더스뷰' 검색" },
+    { title: "주차", desc: "건물 주차장 이용 (1,000여 대 주차 가능, 주차 요원 안내를 받아 주세요)" },
   ],
   accounts: [               // 계좌 — 저장소가 공개라서 실제 값은 확인 후에 넣어요
     { side: "신랑측", list: [
@@ -619,10 +622,10 @@ document.addEventListener("dragstart", e => { if (e.target.closest(".photo, .lb,
 // 지도 링크
 const q = encodeURIComponent(INFO.address || INFO.venueName || "");
 document.getElementById("naver").href = "https://naver.me/FDcgDwck";   // 네이버 지도 JK아트컨벤션 장소 공유 링크 (주소 검색은 엉뚱한 곳이 찍혀서)
-document.getElementById("kakao").href = q ? `https://map.kakao.com/link/search/${q}` : "#";
+document.getElementById("kakao").href = "https://place.map.kakao.com/19244225";   // 카카오맵 JK아트컨벤션 장소 (주소 검색은 엉뚱한 곳이 찍혀서)
 // 티맵은 앱이 있어야 열려요
 document.getElementById("tmap").href = `tmap://search?name=${encodeURIComponent(INFO.venueName.split(" ")[0] || INFO.address)}`;
-document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.address, "주소를 복사했어요") : toast("주소가 아직 없어요");
+document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.copyAddress || INFO.address, "주소를 복사했어요") : toast("주소가 아직 없어요");
 document.getElementById("transport").innerHTML = INFO.transport.length
   ? INFO.transport.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.desc)}</dd>`).join("")
   : `<dt>교통·주차</dt><dd>${TODO("안내")}</dd>`;
