@@ -82,6 +82,8 @@
   .parents .who{white-space:nowrap}
   .parents .rel{font-size:13px;color:var(--ink-soft);margin-right:4px}
   .parents b{font-family:var(--serif-ko);font-weight:700;font-size:16px}
+  .story{margin:40px -28px 0}
+  .story img{display:block;width:100%;height:auto;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
   .parents .mid{color:var(--sand);display:flex}
 
   /* 달력 */
@@ -97,18 +99,8 @@
 
   /* 갤러리 — 사진이 주인공 */
   .gallery-sec{padding-left:0;padding-right:0}
-  .feature{margin-bottom:6px}
-  .slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .slider::-webkit-scrollbar{display:none}
-  .slider .photo{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:center}
-  .slider .photo img{transition:transform 6s ease}
-  .slider .photo.on img{transform:scale(1.04)}
-  .dots{display:flex;justify-content:center;gap:8px;margin:16px 0 10px}
-  .dots button{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:var(--line);cursor:pointer;transition:width .5s ease,background .5s ease}
-  .dots button.on{width:22px;background:var(--sand-deep)}
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 6px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 6px}
   .gallery .photo{aspect-ratio:3/4}
-  .gallery .photo.wide{grid-column:1 / -1;aspect-ratio:4/3}
   .gallery .photo.hide{display:none}
   .photo[data-i]{cursor:pointer}
   .more{margin-top:28px;padding:10px 32px}
@@ -251,6 +243,7 @@
     <h2>초대합니다</h2>
     <p data-f="greeting"></p>
     <div class="parents" data-f="parents"></div>
+    <div class="story" id="story" hidden></div>
   </section>
 
   <!-- 연락하기 (번호가 있을 때만 보임) -->
@@ -281,7 +274,6 @@
     <p class="label">Gallery · Jeju</p>
     <p class="title">Our Moments</p>
     <h2>우리의 순간</h2>
-    <div class="feature" id="feature"></div>
     <div class="gallery" id="gallery"></div>
     <button class="btn more" id="more" type="button" hidden>사진 더 보기</button>
     <p class="note">사진은 11월 중순에 채워질 예정이에요.</p>
@@ -394,16 +386,16 @@ const INFO = {
     ] },
   ],
   dog: { name: "", photo: "" },   // 우리 집 강아지 — 사진 경로만 넣으면 마지막 인사에 동그랗게 나와요
-  // main: 표지(번갈아 나옴), gallery: 앞 5장은 슬라이드, 나머지는 2열 그리드. { src, wide: true }는 그리드에서 가로로 꽉 차게
+  // main: 표지(번갈아 나옴), gallery: Our Moments 3열 그리드(15장 = 3 x 5), story: 초대 문구 아래 한 장
   photos: {
     main: ["photos/p05.webp", "photos/p07.webp"],
+    story: "photos/p03.webp",
     gallery: [
-      "photos/p09.webp", "photos/p02.webp", "photos/p01.webp", "photos/p10.webp", "photos/p12.webp",
-      "photos/p04.webp", "photos/p06.webp",
-      "photos/p17.webp", "photos/p15.webp",
-      "photos/p13.webp", "photos/p14.webp",
-      { src: "photos/p03.webp", wide: true },
-      "photos/p11.webp", "photos/p16.webp",
+      "photos/p09.webp", "photos/p05.webp", "photos/p12.webp",
+      "photos/p02.webp", "photos/p07.webp", "photos/p17.webp",
+      "photos/p01.webp", "photos/p04.webp", "photos/p15.webp",
+      "photos/p13.webp", "photos/p06.webp", "photos/p10.webp",
+      "photos/p14.webp", "photos/p11.webp", "photos/p16.webp",
     ],
   },
   video: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" },   // 영상(휴대폰용으로 줄인 mp4)
@@ -476,48 +468,24 @@ if (d) {
 
 // 갤러리 (사진 전까지 자리 표시 9칸)
 const petal = "Photo";
-// 갤러리: 첫 장은 크게, 나머지는 세로 2열 그리드. 사진 전에는 자리 표시만.
+// 갤러리: 작은 사진 3열 그리드, 누르면 크게. 사진 전에는 자리 표시만.
 const items = INFO.photos.gallery.map(x => typeof x === "string" ? { src: x } : x);
 const pics = items.map(x => x.src);
 const tile = (src, i) => src
   ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy"></div>`
   : `<div class="photo">${petal}</div>`;
-const SHOW = 12;  // 처음에 보이는 그리드 장수, 나머지는 "더 보기"
-const SLIDES = 5;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
-const slides = pics.length ? pics.slice(0, SLIDES) : Array(3).fill("");
-const rest = pics.length ? pics.slice(SLIDES) : Array(6).fill("");
-document.getElementById("feature").innerHTML =
-  `<div class="slider" id="slider">${slides.map((src, i) => tile(src, i)).join("")}</div>
-   <div class="dots" id="dots">${slides.map((_, i) => `<button type="button" aria-label="${i + 1}번째 사진"></button>`).join("")}</div>`;
-document.getElementById("gallery").innerHTML = rest
-  .map((src, k) => tile(src, k + slides.length).replace('class="photo"', `class="photo${items[k + slides.length]?.wide ? " wide" : ""}${k >= SHOW ? " hide" : ""}"`)).join("");
-
-// 슬라이드: 손으로 넘기거나 4.5초마다 부드럽게 다음 장, 만지는 동안은 멈춤
-const slider = document.getElementById("slider"), dots = [...document.querySelectorAll("#dots button")];
-let slideIdx = 0, paused = false;
-const markSlide = () => {
-  slideIdx = Math.round(slider.scrollLeft / slider.clientWidth);
-  dots.forEach((d, i) => d.classList.toggle("on", i === slideIdx));
-  [...slider.children].forEach((c, i) => c.classList.toggle("on", i === slideIdx));
-};
-const goSlide = i => slider.scrollTo({ left: ((i + slides.length) % slides.length) * slider.clientWidth });
-slider.addEventListener("scroll", () => requestAnimationFrame(markSlide), { passive: true });
-// 손으로 넘기거나 점을 누르면 자동 넘김 시간을 처음부터 다시 셈
-let autoTimer;
-const startAuto = () => { clearInterval(autoTimer); autoTimer = setInterval(() => { if (!paused && document.visibilityState === "visible") goSlide(slideIdx + 1); }, 4500); };
-dots.forEach((d, i) => d.onclick = () => { goSlide(i); startAuto(); });
-["touchstart", "pointerdown", "mouseenter"].forEach(ev => slider.addEventListener(ev, () => paused = true, { passive: true }));
-["touchend", "mouseleave"].forEach(ev => slider.addEventListener(ev, () => { startAuto(); setTimeout(() => paused = false, 3000); }, { passive: true }));
-startAuto();
-markSlide();
+const SHOW = 15;  // 처음에 보이는 장수(3열 x 5줄), 나머지는 "더 보기"
+document.getElementById("gallery").innerHTML = (pics.length ? pics : Array(9).fill(""))
+  .map((src, k) => tile(src, k).replace('class="photo"', `class="photo${k >= SHOW ? " hide" : ""}"`)).join("");
 
 const more = document.getElementById("more");
-if (rest.length > SHOW) {
+if (pics.length > SHOW) {
   more.hidden = false;
   more.onclick = () => { document.querySelectorAll(".gallery .hide").forEach(el => el.classList.remove("hide")); more.hidden = true; checkFx(); };
 }
 if (pics.length) document.querySelector(".gallery-sec .note").remove();
 const mains = [].concat(INFO.photos.main).filter(Boolean);
+if (INFO.photos.story) { const st = document.getElementById("story"); st.innerHTML = `<img src="${esc(INFO.photos.story)}" alt="마주 보다 다가가는 두 사람, 제주 바다">`; st.hidden = false; }
 // 워터마크 글씨와 넓은 화면 배경
 const WM = INFO.watermark || "";
 document.documentElement.style.setProperty("--wm-text", JSON.stringify(WM));
@@ -702,10 +670,10 @@ document.getElementById("share").onclick = () => copy(location.href, "청첩장 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 // 사진은 각자 화면에 들어올 때 등장, 그리드는 좌우 칸이 살짝 엇갈리게
-const fxEls = [document.getElementById("feature"), ...document.querySelectorAll(".gallery .photo")];
+const fxEls = [...document.querySelectorAll(".gallery .photo")];
 fxEls.forEach((el, i) => {
   el.classList.add("fx");
-  if (i) el.style.setProperty("--delay", `${(i - 1) % 2 * .1}s`);
+  el.style.setProperty("--delay", `${i % 3 * .08}s`);
 });
 // 화면 아래 92% 선을 넘은 사진은 등장 (빠르게 지나쳐도 빠짐없이)
 let ticking = false;
