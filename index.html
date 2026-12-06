@@ -37,6 +37,13 @@
   /* 한글: 끝이 살짝 둥근 고운바탕 */
   :root.v2{--serif-ko:"Gowun Batang","MaruBuri",serif}
   .v2 .dday b{font-family:"Cormorant Garamond","Gowun Batang",serif}
+  /* 색 3가지로 통일: 진한 #2E2C2B(이름, 본문, 숫자) / 중간 #6E6A67(부제, 안내, 작은 영문, 손글씨 제목) / 포인트 #B5A28C(일요일, 하트) */
+  :root.v2{--sand-deep:#6E6A67;--sand:#B5A28C}
+  .v2 .title,.v2 footer .title{color:#6E6A67}
+  /* 달력 요일, 약도 글씨도 고운바탕 */
+  .v2 .cal th,.v2 .mapimg .m-t,.v2 .mapimg .m-s,.v2 .mapimg .m-num,.v2 .mapimg .m-b{font-family:var(--serif-ko)}
+  /* 표지 하트를 이름 가운데 높이에 맞춤 */
+  .v2 .names .dot svg{transform:translateY(-.2em)}
   .v2 body{font-family:"Gowun Batang","MaruBuri",serif}
   .v2 .hero .top,.v2 .hero .en{display:none}
   .v2 .hero .names{order:4;margin:28px 0 0;font-size:21px;letter-spacing:.18em;font-weight:400}   /* 이름은 사진 밑, 아래 한글과 같은 굵기 */
