@@ -618,7 +618,7 @@ document.addEventListener("dragstart", e => { if (e.target.closest(".photo, .lb,
 
 // 지도 링크
 const q = encodeURIComponent(INFO.address || INFO.venueName || "");
-document.getElementById("naver").href = q ? `https://map.naver.com/p/search/${q}` : "#";
+document.getElementById("naver").href = "https://naver.me/FDcgDwck";   // 네이버 지도 JK아트컨벤션 장소 공유 링크 (주소 검색은 엉뚱한 곳이 찍혀서)
 document.getElementById("kakao").href = q ? `https://map.kakao.com/link/search/${q}` : "#";
 // 티맵은 앱이 있어야 열려요
 document.getElementById("tmap").href = `tmap://search?name=${encodeURIComponent(INFO.venueName.split(" ")[0] || INFO.address)}`;
