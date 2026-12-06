@@ -77,7 +77,7 @@
 
   /* 인사말 */
   .greeting [data-f="greeting"]{margin:0;font-family:var(--serif-ko);font-size:15px;line-height:1.95}
-  .parents{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;font-size:14px;line-height:1.8}
+  .parents{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;font-size:14px;line-height:1.8}
   .parents .side{display:grid;gap:2px;min-width:0}
   .parents .pic{display:block;margin-top:14px;aspect-ratio:3/4;overflow:hidden;background:var(--paper)}
   .parents .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
@@ -87,7 +87,7 @@
   .parents b{font-family:var(--serif-ko);font-weight:700;font-size:16px}
   .story{margin:40px -28px 0}
   .story img{display:block;width:100%;height:auto;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
-  .parents .mid{color:var(--sand);display:flex;margin-top:18px}
+  .parents .mid{color:var(--sand);display:flex}
 
   /* 달력 */
   .cal{max-width:300px;margin:0 auto;font-size:14px;font-family:var(--serif-en)}
@@ -368,8 +368,8 @@ const INFO = {
   address: "서울 영등포구 문래로 164 SK리더스뷰",
   greeting: "2279일,\n온 마음을 다해 서로를 아끼고\n사랑해 온 날들이 모여\n이제는 서로의 하루가, 삶이 되려고 합니다.\n\n평생을 함께하기로 약속하는 자리에\n귀한 걸음으로 함께해 주시면 감사하겠습니다.",
   parents: [                // 혼주 표기
-    { side: "신랑", father: "윤세균", mother: "김숙자", order: "아들", photo: "photos/p16.webp" },
-    { side: "신부", father: "백현기", mother: "이정희", order: "딸", photo: "photos/p11.webp" },
+    { side: "신랑", father: "윤세균", mother: "김숙자", order: "아들" },
+    { side: "신부", father: "백현기", mother: "이정희", order: "딸" },
   ],
   transport: [              // 교통·주차 안내
     { title: "지하철", desc: "2호선 문래역 5번 출구, 직진 300m (도보 약 5분)" },
