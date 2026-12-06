@@ -394,13 +394,13 @@ const INFO = {
     ] },
   ],
   dog: { name: "", photo: "" },   // 우리 집 강아지 — 사진 경로만 넣으면 마지막 인사에 동그랗게 나와요
-  // main: 표지(번갈아 나옴), gallery: 앞 6장은 슬라이드, 나머지는 2열 그리드. { src, wide: true }는 그리드에서 가로로 꽉 차게
+  // main: 표지(번갈아 나옴), gallery: 앞 5장은 슬라이드, 나머지는 2열 그리드. { src, wide: true }는 그리드에서 가로로 꽉 차게
   photos: {
     main: ["photos/p05.webp", "photos/p07.webp"],
     gallery: [
-      "photos/p09.webp", "photos/p02.webp", "photos/p01.webp", "photos/p10.webp", "photos/p12.webp", "photos/p15.webp",
+      "photos/p09.webp", "photos/p02.webp", "photos/p01.webp", "photos/p10.webp", "photos/p12.webp",
       "photos/p04.webp", "photos/p06.webp",
-      "photos/p08.webp", "photos/p17.webp",
+      "photos/p17.webp", "photos/p15.webp",
       "photos/p13.webp", "photos/p14.webp",
       { src: "photos/p03.webp", wide: true },
       "photos/p11.webp", "photos/p16.webp",
@@ -483,7 +483,7 @@ const tile = (src, i) => src
   ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy"></div>`
   : `<div class="photo">${petal}</div>`;
 const SHOW = 12;  // 처음에 보이는 그리드 장수, 나머지는 "더 보기"
-const SLIDES = 6;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
+const SLIDES = 5;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
 const slides = pics.length ? pics.slice(0, SLIDES) : Array(3).fill("");
 const rest = pics.length ? pics.slice(SLIDES) : Array(6).fill("");
 document.getElementById("feature").innerHTML =
