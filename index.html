@@ -18,7 +18,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
+<script>/* 디자인 미리보기: 주소 끝에 ?look=a 또는 ?look=b 일 때만 */(function(){var l=new URLSearchParams(location.search).get("look");if(l==="a"||l==="b")document.documentElement.classList.add("look-"+l);})();</script>
 <style>
+  /* 미리보기 1 (look-a): 칸마다 영어 작은 글씨와 큰 영어 제목을 빼고 한글 제목 하나만 */
+  .look-a section > .label, .look-a section > .title{display:none}
+  .look-a section > h2{font-size:20px;color:var(--ink);letter-spacing:.2em;margin:0 0 30px}
+  .look-a section > h2::before{content:"";display:block;width:1px;height:26px;background:var(--sand);margin:0 auto 18px}
+  /* 미리보기 2 (look-b): 잡지처럼 제목을 왼쪽에, 번호 붙이고 아래 가는 선 */
+  .look-b main, .look-b .page{counter-reset:sec}
+  .look-b section:has(> .label){counter-increment:sec}
+  .look-b section > .label, .look-b section > .title, .look-b section > h2{text-align:left}
+  .look-b section > .label{font-size:11px;letter-spacing:.28em}
+  .look-b section > .label::before{content:counter(sec,decimal-leading-zero) "\2003";color:var(--ink);letter-spacing:.1em}
+  .look-b section > .title{font-style:italic;font-size:34px;margin:10px 0 6px}
+  .look-b section > h2{font-size:14px;letter-spacing:.14em;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:30px}
+  .look-b :is(.gallery-sec,.film-sec) > :is(.label,.title,h2){margin-left:28px;margin-right:28px}
   /* 한글 글씨체: 마루부리(네이버, 무료). 부드러운 붓 느낌의 명조라 깔끔하면서 고급스러움 */
   @font-face{font-family:"MaruBuri";font-weight:300;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format("woff2")}
   @font-face{font-family:"MaruBuri";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2")}
