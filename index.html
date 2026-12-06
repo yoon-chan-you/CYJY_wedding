@@ -19,17 +19,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FFFFFF; --paper:#F7F6F4; --beige:#E6DCCF; --sand:#C8B6A0; --sand-deep:#7C7772;
-    --ink:#2E2C2B; --ink-soft:#6E6A67; --line:#E8E6E3;
+    /* 제주 톤: 바다 회청색(포인트), 억새, 모래(연한 칸), 현무암 회색(선) */
+    --bg:#FFFFFF; --paper:#F5F1EA; --beige:#E3DBCD; --sand:#9DB0B4; --sand-deep:#5F777E;
+    --ink:#2B2D2E; --ink-soft:#666A6B; --line:#E4E5E3;
     --serif-en:"Cormorant Garamond",serif; --serif-ko:"Nanum Myeongjo",serif;
   }
   *{box-sizing:border-box;font-variant-numeric:lining-nums}
   html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
   img,video{-webkit-user-drag:none;user-select:none}
-  body{margin:0;background:#F2F1EF;color:var(--ink);
+  body{margin:0;background:#E9EDED;color:var(--ink);
        font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
        font-weight:400;line-height:1.7;font-size:15px;letter-spacing:-.005em}
-  .page{max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden;min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
+  .page{max-width:430px;margin:0 auto;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .3 0 0 0 0 .31 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");overflow:hidden;min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
   .backdrop{position:fixed;inset:-40px;z-index:-1;background:var(--backdrop) center/cover no-repeat;filter:blur(40px) brightness(1.1) saturate(.8);opacity:.45}
   section{padding:52px 28px;text-align:center}
   .label{font-family:var(--serif-en);font-size:13px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--sand-deep);margin:0}
@@ -40,7 +41,7 @@
   /* 구분선: 얇은 선 + 작은 잎 하나 */
   .divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--sand);padding:0 32px}
   .divider::before,.divider::after{content:"";flex:1;max-width:72px;height:1px;background:var(--line)}
-  .divider img{width:110px;height:auto;opacity:.75;mix-blend-mode:multiply}
+  .divider img{width:110px;height:auto;opacity:.75;mix-blend-mode:multiply;filter:sepia(.2) hue-rotate(150deg) saturate(1.4)}
   /* 종이 청첩장 손그림 */
   .art-box{width:220px;max-width:64%;margin:0 auto 36px}
   .art{display:block;width:100%;height:auto;mix-blend-mode:multiply}
@@ -96,7 +97,7 @@
   .cal table{width:100%;border-collapse:collapse;table-layout:fixed}
   .cal th{font-weight:500;color:var(--ink-soft);padding:6px 0 12px;font-size:12px;letter-spacing:.1em;font-family:"Noto Sans KR",sans-serif}
   .cal td{padding:6px 0;height:36px;font-size:16px}
-  .cal th:first-child,.cal td:first-child{color:#B5A28C}
+  .cal th:first-child,.cal td:first-child{color:#B07A6E}
   .cal .day{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;
             border:1px solid var(--ink);color:var(--ink);font-weight:500}
   .dday{margin-top:22px;font-size:14px;color:var(--ink-soft)}
@@ -193,7 +194,7 @@
   footer .shares{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 
   /* 마지막 인사 — 귀여움 한 스푼 */
-  footer{padding:60px 28px 72px;text-align:center;background:var(--paper)}
+  footer{padding:60px 28px 72px;text-align:center;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   .dog{width:96px;height:96px;margin:0 auto 6px;border-radius:50%;border:1px solid var(--line);padding:4px;background:var(--bg)}
   .dog .photo{width:100%;height:100%;border-radius:50%;font-size:10px;letter-spacing:.18em}
   .dog .photo img{border-radius:50%}
