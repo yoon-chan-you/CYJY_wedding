@@ -70,6 +70,7 @@
     font-family:var(--serif-en);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.5);text-shadow:0 0 4px rgba(0,0,0,.12)}
   .gallery .photo::after{font-size:8.5px;right:7px;bottom:5px}
   .hero .photo::after{content:var(--wm-text)}
+  .no-wm .hero .photo::after,.no-wm .photo[data-i]::after{display:none}
   .photo[data-i]::after{content:var(--wm-text)}
   /* 우리 사진·영상: 꾹 눌러 저장·끌어가기 막기 (약도는 그대로 저장 가능) */
   .photo img,.lb img,.film video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -337,7 +338,6 @@
   </section>
 
   <footer class="reveal">
-    <div class="art-box"><img class="art" src="art.png" alt="종이 청첩장 표지 그림: 신랑·신부와 고양이 셋, 빨간 하트"></div>
     <div id="dogWrap" hidden>
       <div class="dog" aria-hidden="true"><div class="photo" id="dogPhoto">Our dog</div></div>
       <p class="dog-cap" id="dogCap"></p>
@@ -399,7 +399,7 @@ const INFO = {
     ],
   },
   video: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" },   // 영상(휴대폰용으로 줄인 mp4)
-  watermark: "CY ♡ JY",   // 우리 사진 오른쪽 아래 흐린 글씨, 비우면 안 나옴
+  watermark: "",   // 사진 오른쪽 아래 흐린 글씨, 비우면 안 나옴
   // 연락하기: 번호를 넣은 사람만 보여요. 예: { side: "신랑측", role: "신랑", name: "윤찬유", phone: "전화번호" }
   contacts: [],
   // 안내 사항 (오시는 길 아래에 나와요)
@@ -488,7 +488,7 @@ const mains = [].concat(INFO.photos.main).filter(Boolean);
 if (INFO.photos.story) { const st = document.getElementById("story"); st.innerHTML = `<img src="${esc(INFO.photos.story)}" alt="마주 보다 다가가는 두 사람, 제주 바다">`; st.hidden = false; }
 // 워터마크 글씨와 넓은 화면 배경
 const WM = INFO.watermark || "";
-document.documentElement.style.setProperty("--wm-text", JSON.stringify(WM));
+if (WM) document.documentElement.style.setProperty("--wm-text", JSON.stringify(WM)); else document.documentElement.classList.add("no-wm");
 const bgSrc = mains[0] || pics[0];
 if (bgSrc) document.documentElement.style.setProperty("--backdrop", `url("${bgSrc}")`);
 if (mains.length) {
@@ -510,7 +510,7 @@ const BLOCK_PINCH = true;  // 두 손가락·두 번 탭 확대는 막음
 if (LIGHTBOX && pics.length) {
   const lb = document.createElement("div");
   lb.className = "lb";
-  lb.innerHTML = `<figure><img alt=""><span class="wm">${esc(WM)}</span></figure><button class="x" aria-label="닫기">×</button><button class="prev" aria-label="이전">‹</button><button class="next" aria-label="다음">›</button><span class="count"></span>`;
+  lb.innerHTML = `<figure><img alt="">${WM ? `<span class="wm">${esc(WM)}</span>` : ""}</figure><button class="x" aria-label="닫기">×</button><button class="prev" aria-label="이전">‹</button><button class="next" aria-label="다음">›</button><span class="count"></span>`;
   document.body.append(lb);
   let cur = 0, sx = 0;
   const img = lb.querySelector("img");
