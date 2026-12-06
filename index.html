@@ -6,14 +6,14 @@
 <title>윤찬유 ♡ 백제윤 결혼합니다</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="2027년 1월 30일 토요일 오후 5시 10분 · JK아트컨벤션 4층 엠버루체홀">
-<!-- 카톡, 문자로 링크 보낼 때 뜨는 카드 (링크 미리보기 og.jpg = 잔디밭 사진 가로 1200x628, 두 사람 전신이 보이게 / 공유하기 버튼 카드도 같은 사진) -->
+<!-- 카톡, 문자로 링크 보낼 때 뜨는 카드 (kakao.jpg = 잔디밭 사진 세로 3:4, 900x1200. 링크 미리보기와 공유하기 버튼 카드 같은 사진, 글은 날짜 시간 / 장소 두 줄) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yoon-chan-you.github.io/CYJY_wedding/">
 <meta property="og:title" content="윤찬유 ♡ 백제윤 결혼합니다">
-<meta property="og:description" content="2027년 1월 30일 토요일 오후 5시 10분 · JK아트컨벤션 4층 엠버루체홀">
-<meta property="og:image" content="https://yoon-chan-you.github.io/CYJY_wedding/og.jpg?v=5">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="628">
+<meta property="og:description" content="2027년 1월 30일 토요일 오후 5시 10분&#10;JK아트컨벤션 4층 엠버루체홀">
+<meta property="og:image" content="https://yoon-chan-you.github.io/CYJY_wedding/kakao.jpg?v=6">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="1200">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -702,7 +702,7 @@ if (INFO.kakaoKey) {
     btn.onclick = () => Kakao.Share.sendDefault({
       objectType: "feed",
       content: { title: `${INFO.groom} ♡ ${INFO.bride} 결혼합니다`, description: document.querySelector('meta[property="og:description"]')?.content || "",
-        imageUrl: INFO.siteUrl + "og.jpg?v=5", imageWidth: 800, imageHeight: 419, link: { mobileWebUrl: INFO.siteUrl, webUrl: INFO.siteUrl } },
+        imageUrl: INFO.siteUrl + "kakao.jpg?v=6", imageWidth: 600, imageHeight: 800, link: { mobileWebUrl: INFO.siteUrl, webUrl: INFO.siteUrl } },
       buttons: [{ title: "청첩장 보기", link: { mobileWebUrl: INFO.siteUrl, webUrl: INFO.siteUrl } }],
     });
   };
