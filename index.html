@@ -110,7 +110,7 @@
   .photo[data-i]{cursor:pointer}
   .more{margin-top:28px;padding:10px 32px}
   [hidden]{display:none !important}
-  .lb{position:fixed;inset:0;background:rgba(30,28,27,.55);-webkit-backdrop-filter:blur(22px) saturate(.9);backdrop-filter:blur(22px) saturate(.9);display:none;align-items:center;justify-content:center;z-index:10;touch-action:pan-y}
+  .lb{position:fixed;inset:0;background:rgba(30,28,27,.55);-webkit-backdrop-filter:blur(22px) saturate(.9);backdrop-filter:blur(22px) saturate(.9);display:none;align-items:center;justify-content:center;z-index:10;touch-action:none;overscroll-behavior:contain}
   .lb.open{display:flex}
   .lb figure{position:relative;margin:0;display:flex;max-width:100%}
   .lb img{max-width:100%;max-height:86vh;object-fit:contain;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -139,9 +139,6 @@
   .mapimg .m-s{font-family:"Noto Sans KR",sans-serif;font-size:9.5px;fill:#8A8785}
   .mapimg .m-b{font-family:"Nanum Myeongjo",serif;font-size:12px;font-weight:700;fill:#333131}
   .mapimg .m-num{font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:500;fill:#6E6A67}
-  .realmap{position:relative;aspect-ratio:4/3;background:var(--paper);margin:0 0 12px;overflow:hidden}
-  .realmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
-  .realmap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft)}
   .maps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
        background:transparent;color:var(--ink);border-radius:2px;padding:10px 12px;font:inherit;font-size:13px;
@@ -339,7 +336,6 @@
         <text x="330" y="40" text-anchor="end" class="m-s">영등포역(1호선) ›</text>
       </svg>
     </figure>
-    <div class="realmap"><iframe id="realmap" title="JK아트컨벤션 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><span>지도는 실제 청첩장 주소에서 보여요</span></div>
     <div class="maps">
       <a class="btn" id="naver" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn" id="kakao" target="_blank" rel="noopener">카카오맵</a>
@@ -561,13 +557,26 @@ if (LIGHTBOX && pics.length) {
       img.offsetWidth; img.style.transition = ""; img.className = "";
     }, 300);
   };
-  document.querySelector(".gallery-sec").onclick = e => { const p = e.target.closest("[data-i]"); if (p) { list = pics; show(+p.dataset.i); lb.classList.add("open"); } };
+  let savedY = 0;
+  const openLb = () => {
+    savedY = scrollY;
+    Object.assign(document.body.style, { position: "fixed", top: `-${savedY}px`, left: "0", right: "0", overflow: "hidden" });
+    lb.classList.add("open");
+  };
+  const closeLb = () => {
+    lb.classList.remove("open");
+    Object.assign(document.body.style, { position: "", top: "", left: "", right: "", overflow: "" });
+    scrollTo(0, savedY);
+  };
+  lb.addEventListener("touchmove", e => e.preventDefault(), { passive: false });
+  lb.addEventListener("wheel", e => e.preventDefault(), { passive: false });
+  document.querySelector(".gallery-sec").onclick = e => { const p = e.target.closest("[data-i]"); if (p) { list = pics; show(+p.dataset.i); openLb(); } };
   const pp = [...document.querySelectorAll(".parents .pic")].map(e => e.dataset.pp);
-  document.querySelector(".parents").onclick = e => { const p = e.target.closest(".pic"); if (p) { list = pp; show(pp.indexOf(p.dataset.pp)); lb.classList.add("open"); } };
+  document.querySelector(".parents").onclick = e => { const p = e.target.closest(".pic"); if (p) { list = pp; show(pp.indexOf(p.dataset.pp)); openLb(); } };
   lb.onclick = e => {
     if (e.target.matches(".prev")) show(cur - 1, -1);
     else if (e.target.matches(".next")) show(cur + 1, 1);
-    else if (e.target.matches(".x") || e.target === lb) lb.classList.remove("open");
+    else if (e.target.matches(".x") || e.target === lb) closeLb();
   };
   lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
   lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
@@ -606,8 +615,6 @@ document.getElementById("naver").href = q ? `https://map.naver.com/p/search/${q}
 document.getElementById("kakao").href = q ? `https://map.kakao.com/link/search/${q}` : "#";
 // 티맵은 앱이 있어야 열려요
 document.getElementById("tmap").href = `tmap://search?name=${encodeURIComponent(INFO.venueName.split(" ")[0] || INFO.address)}`;
-// 실제 지도 (손으로 움직이고 확대 가능). 미리보기처럼 바깥 지도를 막는 곳에서는 안내 문구만 보여요
-if (INFO.address) document.getElementById("realmap").src = `https://maps.google.com/maps?q=${q}&hl=ko&z=16&output=embed`;
 document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.address, "주소를 복사했어요") : toast("주소가 아직 없어요");
 document.getElementById("transport").innerHTML = INFO.transport.length
   ? INFO.transport.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.desc)}</dd>`).join("")
