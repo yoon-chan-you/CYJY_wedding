@@ -133,7 +133,12 @@
   /* 오시는 길 */
   .venue{font-family:var(--serif-ko);font-size:18px;margin:0}
   .addr{font-size:14px;color:var(--ink-soft);margin:6px 0 28px}
-  .mapimg{display:block;width:100%;height:auto;margin:0 0 24px}
+  .mapimg{display:block;margin:0 0 24px}
+  .mapimg svg{display:block;width:100%;height:auto}
+  .mapimg .m-t{font-family:"Noto Sans KR",sans-serif;font-size:10.5px;fill:#6E6A67}
+  .mapimg .m-s{font-family:"Noto Sans KR",sans-serif;font-size:9.5px;fill:#8A8785}
+  .mapimg .m-b{font-family:"Nanum Myeongjo",serif;font-size:12px;font-weight:700;fill:#333131}
+  .mapimg .m-num{font-family:"Noto Sans KR",sans-serif;font-size:10px;font-weight:500;fill:#6E6A67}
   .realmap{position:relative;aspect-ratio:4/3;background:var(--paper);margin:0 0 12px;overflow:hidden}
   .realmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
   .realmap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-soft)}
@@ -305,7 +310,35 @@
     <h2>오시는 길</h2>
     <p class="venue" data-f="venueName"></p>
     <p class="addr" data-f="address"></p>
-    <img class="mapimg" src="map.png" alt="문래역 5번 출구에서 JK아트컨벤션까지 도보 약 5분(300m), 셔틀은 문래역 4번 출구에서 타요">
+    <figure class="mapimg" role="img" aria-label="문래역 5번 출구에서 JK아트컨벤션까지 도보 약 5분(300m), 셔틀은 문래역 4번 출구에서 타요">
+      <svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="340" height="210" fill="#FAF7F2"/>
+        <g stroke="#ECE4D8" stroke-width="12" stroke-linecap="round" fill="none">
+          <path d="M100 22V188"/><path d="M290 22V188"/>
+          <path d="M100 58H290"/><path d="M100 150H290"/>
+        </g>
+        <path d="M112 150H268" stroke="#9C8F84" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+        <path d="M264 145l6 5-6 5" stroke="#9C8F84" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="58" r="9" fill="#fff" stroke="#9C8F84" stroke-width="1"/>
+        <text x="100" y="62" text-anchor="middle" class="m-num">4</text>
+        <rect x="86" y="95" width="28" height="18" rx="9" fill="#A9B79A"/>
+        <text x="100" y="108" text-anchor="middle" class="m-num" style="fill:#fff">2</text>
+        <circle cx="100" cy="150" r="9" fill="#6E6A67"/>
+        <text x="100" y="154" text-anchor="middle" class="m-num" style="fill:#fff">5</text>
+        <path d="M290 138c-5-4-12-8-12-14a6 6 0 0112-2 6 6 0 0112 2c0 6-7 10-12 14z" fill="#C9A592"/>
+        <circle cx="146" cy="82" r="2.2" fill="#C8B6A0"/>
+        <circle cx="262" cy="178" r="2.2" fill="#C8B6A0"/>
+        <text x="84" y="62" text-anchor="end" class="m-t">셔틀 타는 곳</text>
+        <text x="78" y="108" text-anchor="end" class="m-b">문래역</text>
+        <text x="84" y="154" text-anchor="end" class="m-t">걸어오는 출구</text>
+        <text x="154" y="86" class="m-s">홈플러스</text>
+        <text x="190" y="140" text-anchor="middle" class="m-s">도보 약 5분 · 300m</text>
+        <text x="272" y="96" text-anchor="end" class="m-b">JK아트컨벤션</text>
+        <text x="272" y="112" text-anchor="end" class="m-s">SK리더스뷰 4층</text>
+        <text x="254" y="182" text-anchor="end" class="m-s">문래동 주민센터</text>
+        <text x="330" y="40" text-anchor="end" class="m-s">영등포역(1호선) ›</text>
+      </svg>
+    </figure>
     <div class="realmap"><iframe id="realmap" title="JK아트컨벤션 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><span>지도는 실제 청첩장 주소에서 보여요</span></div>
     <div class="maps">
       <a class="btn" id="naver" target="_blank" rel="noopener">네이버 지도</a>
