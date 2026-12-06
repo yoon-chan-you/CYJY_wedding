@@ -757,39 +757,6 @@ addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener("resize", checkFx);
 checkFx();
 
-// 겨울 느낌: 눈이 살짝 내림. 지금은 주소 끝에 ?snow=1 일 때만 (미리보기), SNOW_DEFAULT를 true로 바꾸면 모두에게
-const SNOW_DEFAULT = false;
-(() => {
-  const q = new URLSearchParams(location.search).get("snow");
-  const on = q === "1" ? true : q === "0" ? false : SNOW_DEFAULT;
-  if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const cv = document.createElement("canvas");
-  cv.setAttribute("aria-hidden", "true");
-  cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
-  document.body.appendChild(cv);
-  const ctx = cv.getContext("2d");
-  // 눈송이 한 개 그림: 가운데 흰색, 가장자리에 아주 옅은 베이지 테두리 (흰 바탕에서도 보이게)
-  const sp = document.createElement("canvas"); sp.width = sp.height = 32;
-  const s = sp.getContext("2d"), gr = s.createRadialGradient(16, 16, 0, 16, 16, 16);
-  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.35, "rgba(250,250,251,.95)");
-  gr.addColorStop(.65, "rgba(190,195,204,.45)"); gr.addColorStop(1, "rgba(196,200,208,0)");
-  s.fillStyle = gr; s.beginPath(); s.arc(16, 16, 16, 0, Math.PI * 2); s.fill();
-  let W, H, dpr, flakes = [];
-  const make = top => ({ x: Math.random() * W, y: top ? -10 : Math.random() * H, r: 2.2 + Math.random() * 3.2,
-    v: 14 + Math.random() * 22, sw: 8 + Math.random() * 16, ph: Math.random() * 6.28, f: .3 + Math.random() * .5, a: .55 + Math.random() * .4 });
-  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(W, 430) / 14); while (flakes.length < n) flakes.push(make(false)); flakes.length = n; };
-  size(); addEventListener("resize", size);
-  let last = performance.now(), raf = 0;
-  const tick = now => { const dt = Math.min((now - last) / 1000, .05); last = now; ctx.clearRect(0, 0, W, H);
-    for (const p of flakes) { p.y += p.v * dt; p.ph += p.f * dt; const x = p.x + Math.sin(p.ph) * p.sw;
-      if (p.y > H + 10) Object.assign(p, make(true));
-      ctx.globalAlpha = p.a; ctx.drawImage(sp, x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
-    raf = requestAnimationFrame(tick); };
-  raf = requestAnimationFrame(tick);
-  document.addEventListener("visibilitychange", () => { cancelAnimationFrame(raf); if (!document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } });
-})();
 </script>
 </body>
 </html>
