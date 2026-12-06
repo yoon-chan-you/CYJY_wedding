@@ -77,15 +77,17 @@
 
   /* 인사말 */
   .greeting [data-f="greeting"]{margin:0;font-family:var(--serif-ko);font-size:15px;line-height:1.95}
-  .parents{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;font-size:14px;line-height:1.8}
-  .parents .side{display:grid;gap:2px}
+  .parents{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px;font-size:14px;line-height:1.8}
+  .parents .side{display:grid;gap:2px;min-width:0}
+  .parents .pic{display:block;margin-top:14px;aspect-ratio:3/4;overflow:hidden;background:var(--paper)}
+  .parents .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
   .parents .pp{color:var(--ink-soft);font-size:13.5px;white-space:nowrap}
   .parents .who{white-space:nowrap}
   .parents .rel{font-size:13px;color:var(--ink-soft);margin-right:4px}
   .parents b{font-family:var(--serif-ko);font-weight:700;font-size:16px}
   .story{margin:40px -28px 0}
   .story img{display:block;width:100%;height:auto;-webkit-touch-callout:none;user-select:none;-webkit-user-drag:none}
-  .parents .mid{color:var(--sand);display:flex}
+  .parents .mid{color:var(--sand);display:flex;margin-top:18px}
 
   /* 달력 */
   .cal{max-width:300px;margin:0 auto;font-size:14px;font-family:var(--serif-en)}
@@ -366,8 +368,8 @@ const INFO = {
   address: "서울 영등포구 문래로 164 SK리더스뷰",
   greeting: "2279일,\n온 마음을 다해 서로를 아끼고\n사랑해 온 날들이 모여\n이제는 서로의 하루가, 삶이 되려고 합니다.\n\n평생을 함께하기로 약속하는 자리에\n귀한 걸음으로 함께해 주시면 감사하겠습니다.",
   parents: [                // 혼주 표기
-    { side: "신랑", father: "윤세균", mother: "김숙자", order: "아들" },
-    { side: "신부", father: "백현기", mother: "이정희", order: "딸" },
+    { side: "신랑", father: "윤세균", mother: "김숙자", order: "아들", photo: "photos/p16.webp" },
+    { side: "신부", father: "백현기", mother: "이정희", order: "딸", photo: "photos/p11.webp" },
   ],
   transport: [              // 교통·주차 안내
     { title: "지하철", desc: "2호선 문래역 5번 출구, 직진 300m (도보 약 5분)" },
@@ -386,19 +388,15 @@ const INFO = {
     ] },
   ],
   dog: { name: "", photo: "" },   // 우리 집 강아지 — 사진 경로만 넣으면 마지막 인사에 동그랗게 나와요
-  // main: 표지(번갈아 나옴), gallery: Our Moments 3열 그리드(15장 = 3 x 5), story: 초대 문구 아래 한 장
+  // main: 표지(번갈아 나옴), gallery: Our Moments 3열 그리드(장소별 한 줄씩), story: 초대 문구 아래 한 장
   photos: {
     main: ["photos/p05.webp", "photos/p07.webp"],
     story: "photos/p03.webp",
     gallery: [
-      // 스튜디오
-      "photos/p01.webp", "photos/p12.webp", "photos/p10.webp", "photos/p11.webp", "photos/p16.webp",
-      // 숲
-      "photos/p09.webp", "photos/p15.webp", "photos/p17.webp",
-      // 잔디
-      "photos/p07.webp", "photos/p06.webp", "photos/p04.webp",
-      // 바다
-      "photos/p05.webp", "photos/p02.webp", "photos/p14.webp", "photos/p13.webp",
+      "photos/p12.webp", "photos/p01.webp", "photos/p10.webp",   // 스튜디오: 케이크, 촛불, 꽃잎
+      "photos/p09.webp", "photos/p15.webp", "photos/p17.webp",   // 숲
+      "photos/p04.webp", "photos/p07.webp", "photos/p06.webp",   // 잔디: 선글라스, 카메라, 어릴 적 사진
+      "photos/p13.webp", "photos/p05.webp", "photos/p02.webp",   // 바다: 키스, 베일, 밤바다
     ],
   },
   video: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" },   // 영상(휴대폰용으로 줄인 mp4)
@@ -444,7 +442,7 @@ set("address", val(INFO.address, "주소"));
 set("greeting", INFO.greeting ? esc(INFO.greeting).replace(/\n/g, "<br>") : TODO("인사말"));
 // 양가 이름: 종이 청첩장처럼 가로로 나란히, 가운데 하트
 const side = p => p ? `<div class="side"><span class="pp">${esc(p.father)}${p.father && p.mother ? " · " : ""}${esc(p.mother)}</span>
-  <span class="who"><span class="rel">${esc(p.order)}</span> <b>${esc(p.side === "신랑" ? INFO.groom : INFO.bride)}</b></span></div>` : "<div></div>";
+  <span class="who"><span class="rel">${esc(p.order)}</span> <b>${esc(p.side === "신랑" ? INFO.groom : INFO.bride)}</b></span>${p.photo ? `<span class="pic"><img src="${esc(p.photo)}" alt="${p.side} 사진" loading="lazy"></span>` : ""}</div>` : "<div></div>";
 const heartSvg = `<span class="mid" aria-hidden="true"><svg width="18" height="16" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/></svg></span>`;
 set("parents", side(INFO.parents.find(p => p.side === "신랑")) + heartSvg + side(INFO.parents.find(p => p.side === "신부")));
 
