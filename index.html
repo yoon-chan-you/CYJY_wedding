@@ -108,6 +108,7 @@
   .dots button.on{width:22px;background:var(--sand-deep)}
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 6px}
   .gallery .photo{aspect-ratio:3/4}
+  .gallery .photo.wide{grid-column:1 / -1;aspect-ratio:4/3}
   .gallery .photo.hide{display:none}
   .photo[data-i]{cursor:pointer}
   .more{margin-top:28px;padding:10px 32px}
@@ -393,9 +394,20 @@ const INFO = {
     ] },
   ],
   dog: { name: "", photo: "" },   // 우리 집 강아지 — 사진 경로만 넣으면 마지막 인사에 동그랗게 나와요
-  photos: { main: ["photos/01.webp", "photos/02.webp"], gallery: ["photos/06.webp","photos/04.webp","photos/03.webp","photos/05.webp","photos/01.webp","photos/02.webp","photos/08.webp","photos/07.webp"] },
-  video: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" },
-  watermark: "CY ♡ JY",
+  // main: 표지(번갈아 나옴), gallery: 앞 5장은 슬라이드, 나머지는 2열 그리드. { src, wide: true }는 그리드에서 가로로 꽉 차게
+  photos: {
+    main: ["photos/p05.webp", "photos/p07.webp"],
+    gallery: [
+      "photos/p09.webp", "photos/p02.webp", "photos/p01.webp", "photos/p10.webp", "photos/p12.webp",
+      "photos/p04.webp", "photos/p06.webp",
+      "photos/p08.webp", "photos/p15.webp",
+      "photos/p13.webp", "photos/p14.webp",
+      { src: "photos/p03.webp", wide: true },
+      "photos/p11.webp", "photos/p16.webp",
+    ],
+  },
+  video: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" },   // 영상(휴대폰용으로 줄인 mp4)
+  watermark: "CY ♡ JY",   // 우리 사진 오른쪽 아래 흐린 글씨, 비우면 안 나옴
   // 연락하기: 번호를 넣은 사람만 보여요. 예: { side: "신랑측", role: "신랑", name: "윤찬유", phone: "010-0000-0000" }
   contacts: [
     { side: "신랑측", role: "신랑", name: "윤찬유", phone: "010-9587-2488" },
@@ -407,7 +419,7 @@ const INFO = {
   guestbookUrl: "",
   // 카카오톡 공유: 카카오 개발자 JavaScript 키. 비우면 버튼이 숨겨져요
   kakaoKey: "",
-  siteUrl: "https://yoon-chan-you.github.io/CYJY_wedding/",   // 우리 사진 오른쪽 아래 흐린 글씨, 비우면 안 나옴   // 영상(휴대폰용으로 줄인 mp4), 예: { src: "photos/film.mp4", poster: "photos/film-poster.jpg" }   // main: 표지 사진(여러 장이면 번갈아 나옴), 예: ["photos/01.jpg", "photos/02.jpg"]
+  siteUrl: "https://yoon-chan-you.github.io/CYJY_wedding/",
 };
 
 const TODO = t => `<span class="todo">[${t} 입력 필요]</span>`;
@@ -468,19 +480,20 @@ if (d) {
 // 갤러리 (사진 전까지 자리 표시 9칸)
 const petal = "Photo";
 // 갤러리: 첫 장은 크게, 나머지는 세로 2열 그리드. 사진 전에는 자리 표시만.
-const pics = INFO.photos.gallery;
+const items = INFO.photos.gallery.map(x => typeof x === "string" ? { src: x } : x);
+const pics = items.map(x => x.src);
 const tile = (src, i) => src
   ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy"></div>`
   : `<div class="photo">${petal}</div>`;
-const SHOW = 8;  // 처음에 보이는 그리드 장수, 나머지는 "더 보기"
-const SLIDES = 4;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
+const SHOW = 12;  // 처음에 보이는 그리드 장수, 나머지는 "더 보기"
+const SLIDES = 5;  // 맨 위 슬라이드에 들어갈 장수, 나머지는 그리드
 const slides = pics.length ? pics.slice(0, SLIDES) : Array(3).fill("");
 const rest = pics.length ? pics.slice(SLIDES) : Array(6).fill("");
 document.getElementById("feature").innerHTML =
   `<div class="slider" id="slider">${slides.map((src, i) => tile(src, i)).join("")}</div>
    <div class="dots" id="dots">${slides.map((_, i) => `<button type="button" aria-label="${i + 1}번째 사진"></button>`).join("")}</div>`;
 document.getElementById("gallery").innerHTML = rest
-  .map((src, k) => tile(src, k + slides.length).replace('class="photo"', `class="photo${k >= SHOW ? " hide" : ""}"`)).join("");
+  .map((src, k) => tile(src, k + slides.length).replace('class="photo"', `class="photo${items[k + slides.length]?.wide ? " wide" : ""}${k >= SHOW ? " hide" : ""}"`)).join("");
 
 // 슬라이드: 손으로 넘기거나 4.5초마다 부드럽게 다음 장, 만지는 동안은 멈춤
 const slider = document.getElementById("slider"), dots = [...document.querySelectorAll("#dots button")];
