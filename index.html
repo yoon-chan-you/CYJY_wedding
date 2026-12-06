@@ -640,8 +640,7 @@ const q = encodeURIComponent(INFO.address || INFO.venueName || "");
 const VENUE = { lat: 37.517681, lng: 126.900073 };
 document.getElementById("naver").href = "https://naver.me/FDcgDwck";   // 네이버 지도 JK아트컨벤션 장소 공유 링크 (주소 검색은 엉뚱한 곳이 찍혀서)
 document.getElementById("kakao").href = "https://kko.to/q_HdbVzkCK";   // 카카오맵 JK아트컨벤션 장소 공유 링크
-// 티맵은 앱이 있어야 열려요
-document.getElementById("tmap").href = `tmap://route?goalname=${encodeURIComponent("JK아트컨벤션")}&goalx=${VENUE.lng}&goaly=${VENUE.lat}`;   // 티맵: 예식장까지 바로 길안내
+document.getElementById("tmap").href = "https://tmap.life/d58bd6f4";   // 티맵 JK아트컨벤션 장소 공유 링크
 document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.copyAddress || INFO.address, "주소를 복사했어요") : toast("주소가 아직 없어요");
 document.getElementById("transport").innerHTML = INFO.transport.length
   ? INFO.transport.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.desc)}</dd>`).join("")
