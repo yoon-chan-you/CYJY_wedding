@@ -456,7 +456,24 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const val = (v, label) => v ? esc(v) : TODO(label);
 const set = (k, html) => document.querySelectorAll(`[data-f="${k}"]`).forEach(el => el.innerHTML = html);
 const toast = msg => { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); };
-const copy = (text, msg) => navigator.clipboard.writeText(text).then(() => toast(msg), () => toast("복사하지 못했어요"));
+// 복사: 카톡 안 브라우저처럼 clipboard 기능이 없거나 막힌 곳은 예전 방식(글 선택 후 복사)으로 한 번 더 시도
+const copyOld = text => { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.appendChild(ta);
+  ta.focus(); ta.select(); ta.setSelectionRange(0, text.length); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok; };
+// 그래도 안 되면 글을 띄워 길게 눌러 복사하게
+const showCopyBox = text => { let box = document.getElementById("copyBox");
+  if (!box) { box = document.createElement("div"); box.id = "copyBox";
+    box.style.cssText = "position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:24px";
+    box.innerHTML = '<div style="background:#fff;max-width:340px;width:100%;padding:22px 20px 16px;text-align:center;font-size:14px;line-height:1.6">'
+      + '<p style="margin:0 0 10px;color:var(--ink-soft)">길게 눌러 복사해 주세요</p>'
+      + '<p class="t" style="margin:0 0 16px;user-select:text;-webkit-user-select:text;word-break:keep-all"></p>'
+      + '<button type="button" class="btn" style="width:100%">닫기</button></div>';
+    box.onclick = e => { if (e.target === box || e.target.tagName === "BUTTON") box.remove(); }; }
+  box.querySelector(".t").textContent = text; document.body.appendChild(box); };
+const copy = (text, msg) => {
+  const fail = () => copyOld(text) ? toast(msg) : showCopyBox(text);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(msg), fail); else fail();
+};
 
 const d = INFO.date ? new Date(INFO.date) : null;
 const W = ["일","월","화","수","목","금","토"];
@@ -619,10 +636,12 @@ document.addEventListener("dragstart", e => { if (e.target.closest(".photo, .lb,
 
 // 지도 링크
 const q = encodeURIComponent(INFO.address || INFO.venueName || "");
+// JK아트컨벤션 좌표 (카카오맵 장소 19244225 기준)
+const VENUE = { lat: 37.517681, lng: 126.900073 };
 document.getElementById("naver").href = "https://naver.me/FDcgDwck";   // 네이버 지도 JK아트컨벤션 장소 공유 링크 (주소 검색은 엉뚱한 곳이 찍혀서)
-document.getElementById("kakao").href = "https://place.map.kakao.com/19244225";   // 카카오맵 JK아트컨벤션 장소 (주소 검색은 엉뚱한 곳이 찍혀서)
+document.getElementById("kakao").href = `https://map.kakao.com/link/map/${encodeURIComponent("JK아트컨벤션")},${VENUE.lat},${VENUE.lng}`;   // 카카오맵: 예식장 위치에 핀
 // 티맵은 앱이 있어야 열려요
-document.getElementById("tmap").href = `tmap://search?name=${encodeURIComponent(INFO.venueName.split(" ")[0] || INFO.address)}`;
+document.getElementById("tmap").href = `tmap://route?goalname=${encodeURIComponent("JK아트컨벤션")}&goalx=${VENUE.lng}&goaly=${VENUE.lat}`;   // 티맵: 예식장까지 바로 길안내
 document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.copyAddress || INFO.address, "주소를 복사했어요") : toast("주소가 아직 없어요");
 document.getElementById("transport").innerHTML = INFO.transport.length
   ? INFO.transport.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.desc)}</dd>`).join("")
