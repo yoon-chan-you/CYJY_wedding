@@ -17,18 +17,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <style>
+  /* 한글 글씨체: 마루부리(네이버, 무료). 부드러운 붓 느낌의 명조라 깔끔하면서 고급스러움 */
+  @font-face{font-family:"MaruBuri";font-weight:300;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format("woff2")}
+  @font-face{font-family:"MaruBuri";font-weight:700;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format("woff2")}
   :root{
     --bg:#FFFFFF; --paper:#F7F6F4; --beige:#E6DCCF; --sand:#C8B6A0; --sand-deep:#7C7772;
     --ink:#2E2C2B; --ink-soft:#6E6A67; --line:#E8E6E3;
-    --serif-en:"Cormorant Garamond",serif; --serif-ko:"Nanum Myeongjo",serif;
+    --serif-en:"Cormorant Garamond",serif; --serif-ko:"MaruBuri","Nanum Myeongjo",serif;
   }
   *{box-sizing:border-box;font-variant-numeric:lining-nums}
   html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}
   img,video{-webkit-user-drag:none;user-select:none}
   body{margin:0;background:#F2F1EF;color:var(--ink);
-       font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif;
-       font-weight:400;line-height:1.7;font-size:15px;letter-spacing:-.005em}
+       font-family:"MaruBuri","Nanum Myeongjo",-apple-system,"Apple SD Gothic Neo",serif;
+       font-weight:400;line-height:1.75;font-size:15px;letter-spacing:.005em}
   .page{max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden;min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.06)}
   .backdrop{position:fixed;inset:-40px;z-index:-1;background:var(--backdrop) center/cover no-repeat;filter:blur(40px) brightness(1.1) saturate(.8);opacity:.45}
   section{padding:52px 28px;text-align:center}
