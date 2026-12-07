@@ -122,8 +122,9 @@
   .v2.intro:not(.names-in) .hero .when,.v2.intro:not(.names-in) .hero .where{opacity:0;transform:translateY(10px)}
   /* 폰에서 '애니메이션 제거'(움직임 줄이기)를 켠 사람: 시작 화면은 그대로 보이고, 확대, 숨쉬기, 빛, 깜빡임 없이 서서히 나타나고 사라지기만 함 */
   @media (prefers-reduced-motion:reduce){
-    #env .zoom,#env.show .zoom,#env.in .zoom{transform:none;animation:none;transition:none}
+    #env .zoom{transform:none!important;animation:none!important;transition:none!important}   /* 숨쉬기, 누를 때 확대 모두 멈춤(위 규칙보다 우선) */
     #env .shine{display:none}
+    #env .shine::after{animation:none!important}
     #env.show .hint,#env.show .hint::before,#env.show .hint::after{animation:none}
     #env .ttl span{clip-path:none;transition:opacity 1s ease .3s}
     .v2.intro.env-done .hero{animation:fadeOnly .9s ease both}
