@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <script>/* 청첩장 전체를 390 폭 기준으로 그리고 화면 폭에 맞춰 통째로 늘이고 줄임: 휴대폰 크기, 글자 크기 설정과 상관없이 같은 모습 */(function(){var R=document.documentElement,f=function(){var w=R.clientWidth||innerWidth;R.style.setProperty("--pz",(Math.min(w,430)/390).toFixed(4));};f();addEventListener("resize",f);addEventListener("orientationchange",f);document.addEventListener("DOMContentLoaded",f);})();</script>
 <script>/* 새 디자인 (2026-12-07 적용). 주소 끝에 ?v2=0 을 붙이면 예전 모습. 시작 화면(고양이와 티비) -> 누르면 티비 쪽으로 확대되며 청첩장 */(function(){if(new URLSearchParams(location.search).get("v2")!=="0"){var R=document.documentElement;R.classList.add("v2","env-done");var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gowun+Batang:wght@400;700&display=swap";document.head.appendChild(l);
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){R.classList.add("names-in");return;}
   var R0=document.documentElement;R0.classList.remove("env-done");
   document.addEventListener("DOMContentLoaded",function(){
     var e=document.createElement("div");e.id="env";e.setAttribute("role","button");e.setAttribute("aria-label","청첩장 열기");R0.classList.add("intro","pre");
@@ -121,7 +120,16 @@
   .v2.intro .hero .where{transition-delay:1.95s}
   .v2.intro .hero .where+.where{transition-delay:2.1s}
   .v2.intro:not(.names-in) .hero .when,.v2.intro:not(.names-in) .hero .where{opacity:0;transform:translateY(10px)}
-  @media (prefers-reduced-motion:reduce){#env{display:none}}
+  /* 폰에서 '애니메이션 제거'(움직임 줄이기)를 켠 사람: 시작 화면은 그대로 보이고, 확대, 숨쉬기, 빛, 깜빡임 없이 서서히 나타나고 사라지기만 함 */
+  @media (prefers-reduced-motion:reduce){
+    #env .zoom,#env.show .zoom,#env.in .zoom{transform:none;animation:none;transition:none}
+    #env .shine{display:none}
+    #env.show .hint,#env.show .hint::before,#env.show .hint::after{animation:none}
+    #env .ttl span{clip-path:none;transition:opacity 1s ease .3s}
+    .v2.intro.env-done .hero{animation:fadeOnly .9s ease both}
+    .v2.intro .hero .photo,.v2.intro .hero .when,.v2.intro .hero .where,.v2.intro:not(.names-in) .hero .photo,.v2.intro:not(.names-in) .hero .when,.v2.intro:not(.names-in) .hero .where{transform:none}
+  }
+  @keyframes fadeOnly{from{opacity:0}to{opacity:1}}
   .v2 body{font-family:"Gowun Batang","MaruBuri",serif}
   .v2 .hero .top,.v2 .hero .en{display:none}
   .v2 .hero .names{order:4;margin:28px 0 0;font-size:21px;letter-spacing:.18em;font-weight:400}   /* 이름은 사진 밑, 아래 한글과 같은 굵기 */
