@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>윤찬유 ♡ 백제윤 결혼합니다</title>
 <meta name="robots" content="noindex">
+<!-- 시작 화면 사진을 페이지 맨 처음부터 받기 시작(새 디자인만). 큰 선명 사진은 망이 느리다고 알려 준 폰에서는 미리 받지 않음(글꼴 목록과 망을 나눠 써서 첫 화면이 늦어지므로) -->
+<script>(function(){if(new URLSearchParams(location.search).get("v2")==="0")return;function pl(h){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=h;l.setAttribute("fetchpriority","high");document.head.appendChild(l);}pl("photos/intro_tv_blur.webp");var c=navigator.connection;if(c&&(c.saveData||(c.effectiveType&&c.effectiveType!=="4g")||(c.downlink&&c.downlink<5)))return;pl("photos/intro_tv.webp");})();</script>
 <meta name="description" content="2027년 1월 30일 토요일 오후 5시 10분 · JK아트컨벤션 4층 엠버루체홀">
 <!-- 카톡, 문자로 링크 보낼 때 뜨는 카드 (kakao.jpg = 잔디밭 사진 세로 3:4, 900x1200. 링크 미리보기와 공유하기 버튼 카드 같은 사진, 글은 날짜 시간 / 장소 두 줄) -->
 <meta property="og:type" content="website">
@@ -16,16 +18,17 @@
 <meta property="og:image:height" content="1200">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://hangeul.pstatic.net" crossorigin>
 <script>/* 청첩장 전체를 390 폭 기준으로 그리고 화면 폭에 맞춰 통째로 늘이고 줄임: 휴대폰 크기, 글자 크기 설정과 상관없이 같은 모습 */(function(){var R=document.documentElement,f=function(){var w=R.clientWidth||innerWidth;R.style.setProperty("--pz",(Math.min(w,430)/390).toFixed(4));};f();addEventListener("resize",f);addEventListener("orientationchange",f);document.addEventListener("DOMContentLoaded",f);})();</script>
+<script>/* 마루부리 글꼴은 예전 모습(?v2=0)에서만 씀. 새 디자인에서는 받지 않아 시작 화면 사진이 더 빨리 옴(화면 글씨는 같음) */(function(){if(new URLSearchParams(location.search).get("v2")==="0"){var st=document.createElement("style");st.textContent="@font-face{font-family:\"MaruBuri\";font-weight:300;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format(\"woff2\")}@font-face{font-family:\"MaruBuri\";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format(\"woff2\")}@font-face{font-family:\"MaruBuri\";font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format(\"woff2\")}@font-face{font-family:\"MaruBuri\";font-weight:700;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format(\"woff2\")}";document.head.appendChild(st);}})();</script>
 <script>/* 새 디자인 (2026-12-07 적용). 주소 끝에 ?v2=0 을 붙이면 예전 모습. 시작 화면(고양이와 티비) -> 누르면 티비 쪽으로 확대되며 청첩장 */(function(){if(new URLSearchParams(location.search).get("v2")!=="0"){var R=document.documentElement;R.classList.add("v2","env-done");var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gowun+Batang:wght@400;700&display=swap";document.head.appendChild(l);
   var R0=document.documentElement;R0.classList.remove("env-done");
   document.addEventListener("DOMContentLoaded",function(){
-    var e=document.createElement("div");e.id="env";e.setAttribute("role","button");e.setAttribute("aria-label","청첩장 열기");R0.classList.add("intro","pre");
-    e.innerHTML='<div class="zoom"><img class="soft" alt="" src="photos/intro_tv_blur.webp"><div class="box"><img class="sharp" alt="" src="photos/intro_tv.webp"><div class="shine"></div></div></div><p class="ttl" aria-label="Our Wedding Day"><span><canvas class="tc"></canvas></span></p><p class="hint" aria-label="TAP TO OPEN"><svg viewBox="0 0 22 20" fill="currentColor"><path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/></svg><canvas class="hc"></canvas></p>';
+    var e=document.createElement("div");e.id="env";e.setAttribute("role","button");e.setAttribute("aria-label","청첩장 열기");e.tabIndex=0;R0.classList.add("intro","pre");
+    e.innerHTML='<div class="zoom"><img class="soft" alt="" fetchpriority="high" src="photos/intro_tv_blur.webp"><div class="box"><img class="sharp" alt="" fetchpriority="high" src="photos/intro_tv.webp"><div class="shine"></div></div></div><p class="ttl" aria-label="Our Wedding Day"><span><canvas class="tc"></canvas></span></p><p class="hint" aria-label="TAP TO OPEN"><svg viewBox="0 0 22 20" fill="currentColor"><path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/></svg><canvas class="hc"></canvas></p>';
     /* 넓은 화면(컴퓨터)에서는 청첩장과 같은 폭(최대 430)의 세로 칸 안에만 보임. 글자를 그림으로 그림: 휴대폰, 카톡 글자 크기 설정과 상관없이 화면 폭에 비례해 똑같이 보이게 */
-    var draw=function(){var vw=e.clientWidth||innerWidth,d=Math.min(window.devicePixelRatio||1,3);
+    var draw=function(){var vw=e.clientWidth||Math.min(innerWidth,430),d=Math.min(window.devicePixelRatio||1,3);
       var t=e.querySelector(".tc"),fs=vw*0.118,tw=vw*0.9,th=fs*1.55;t.width=Math.round(tw*d);t.height=Math.round(th*d);t.style.width=tw+"px";t.style.height=th+"px";
       var c=t.getContext("2d");c.scale(d,d);c.font='400 '+fs+'px "Pinyon Script", cursive';c.textAlign="center";c.textBaseline="middle";c.fillStyle="#FFFFFF";c.shadowColor="rgba(46,44,43,.4)";c.shadowBlur=fs*.3;c.shadowOffsetY=fs*.04;c.fillText("Our Wedding Day",tw/2,th*.52);
       var h=e.querySelector(".hc"),hs=vw*0.041,sp=hs*.28,txt="TAP TO OPEN",x=0,m=h.getContext("2d");m.font='500 '+hs+'px "Cormorant Garamond", serif';
@@ -33,17 +36,20 @@
       h.width=Math.round(hw*d);h.height=Math.round(hh*d);h.style.width=hw+"px";h.style.height=hh+"px";m=h.getContext("2d");m.scale(d,d);m.font='500 '+hs+'px "Cormorant Garamond", serif';m.fillStyle="#2E2C2B";m.textBaseline="middle";
       Array.from(txt).forEach(function(ch,i){m.fillText(ch,x,hh*.54);x+=ws[i]+sp;});};
     draw();var fl=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 40px "Pinyon Script"'),document.fonts.load('500 16px "Cormorant Garamond"')]):Promise.resolve();fl.then(draw,draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);addEventListener("resize",function(){if(document.getElementById("env"))draw();});
-    document.body.appendChild(e);if("scrollRestoration" in history)history.scrollRestoration="manual";R0.style.overflow="hidden";window.scrollTo(0,0);
-    e.querySelectorAll("img").forEach(function(i){if(i.decode)i.decode().catch(function(){});});var im=e.querySelector(".sharp"),go=function(){requestAnimationFrame(function(){e.classList.add("show");});};if(im.complete)go();else{im.onload=go;setTimeout(go,1800);}
+    document.body.appendChild(e);var pg0=document.querySelector(".page");if(pg0)pg0.inert=true;/* 시작 화면 동안 뒤 청첩장은 키보드와 손가락이 닿지 않게 */if("scrollRestoration" in history)history.scrollRestoration="manual";R0.style.overflow="hidden";window.scrollTo(0,0);
+    e.querySelectorAll("img").forEach(function(i){if(i.decode)i.decode().catch(function(){});});var im=e.querySelector(".sharp"),ld=function(){im.classList.add("ld");};/* 선명한 사진은 다 받고 준비된 뒤에만 서서히 보이게(느린 망에서 위에서부터 반쯤 그려지거나 툭 바뀌던 것) */if(im.complete&&im.naturalWidth)(im.decode?im.decode():Promise.resolve()).then(ld,ld);else im.addEventListener("load",function(){(im.decode?im.decode():Promise.resolve()).then(ld,ld);});
+    var go=function(){requestAnimationFrame(function(){e.classList.add("show");});};if(im.complete)go();else{im.onload=go;setTimeout(go,1800);}
     var done=false,open=function(){if(done)return;done=true;
       /* 티비 화면 가운데(사진의 50%, 39.4%)를 화면 위 실제 위치로 계산해 그쪽으로 들어가게 */
       var W=e.clientWidth,H=e.clientHeight,r=1179/2093,iw=Math.max(W,H*r),ih=iw/r,ox=(W-iw)/2,oy=(H-ih)/2;
-      e.querySelector(".zoom").style.transformOrigin=(ox+iw*0.501)+"px "+(oy+ih*0.394)+"px";
+      var z=e.querySelector(".zoom"),m=getComputedStyle(z).transform,s0=1;if(m&&m!=="none"){var a=m.match(/matrix\(([^,]+)/);if(a)s0=parseFloat(a[1])||1;}
+      z.style.setProperty("--s0",s0.toFixed(4));   /* 숨쉬기로 커져 있던 크기에서 바로 이어서 확대(툭 작아졌다 커지던 것 고침) */
+      z.style.transformOrigin=(ox+iw*0.501)+"px "+(oy+ih*0.394)+"px";
       e.classList.add("in");
-      setTimeout(function(){window.scrollTo(0,0);R0.classList.add("env-done");e.classList.add("gone");},520);   /* 티비로 들어가는 중에 청첩장이 스며 나타남 */
+      setTimeout(function(){window.scrollTo(0,0);R0.classList.add("env-done");e.classList.add("gone");e.style.pointerEvents="none";R0.style.overflow="";if(pg0)pg0.inert=false;if(window.__filmAuto)window.__filmAuto();},520);   /* 청첩장이 나타나는 순간부터 바로 내릴 수 있게(예전엔 1.5초 잠김) */   /* 티비로 들어가는 중에 청첩장이 스며 나타남 */
       setTimeout(function(){R0.classList.add("names-in");},700);
-      setTimeout(function(){e.remove();R0.style.overflow="";window.scrollTo(0,0);},1500);};
-    e.addEventListener("click",open);setTimeout(function(){if(!done){open();}},20000);
+      setTimeout(function(){e.remove();},1500);};
+    e.addEventListener("click",open);e.addEventListener("keydown",function(k){if(k.key==="Enter"||k.key===" "){k.preventDefault();open();}});setTimeout(function(){if(!done){open();}},20000);
   });
   document.addEventListener("DOMContentLoaded",function(){
     var split=function(el,start){var t=el.textContent;el.textContent="";Array.from(t).forEach(function(c,i){var x=document.createElement("span");x.className="ch";x.style.setProperty("--i",start+i);x.textContent=c;el.appendChild(x);});return start+t.length;};
@@ -65,6 +71,7 @@
   /* 색 3가지로 통일: 진한 #2E2C2B(이름, 본문, 숫자) / 중간 #6E6A67(부제, 안내, 작은 영문, 손글씨 제목) / 포인트 #B5A28C(일요일, 하트) */
   :root.v2{--sand-deep:#6E6A67;--sand:#B5A28C}
   .v2 .title,.v2 footer .title{color:#6E6A67}
+  .v2 h2[data-f="monthTitle"]{margin-top:18px}  /* 달력: January 꼬리(y)와 2027년 1월이 붙어 보이지 않게 띄움 */
   /* 달력 요일, 약도 글씨도 고운바탕 */
   .v2 .cal th,.v2 .mapimg .m-t,.v2 .mapimg .m-s,.v2 .mapimg .m-num,.v2 .mapimg .m-b{font-family:var(--serif-ko)}
   /* 표지 하트를 이름 가운데 높이에 맞춤 */
@@ -74,15 +81,16 @@
   #env.gone{opacity:0;pointer-events:none}
   #env .zoom{position:absolute;inset:0;transform-origin:50% 40%;will-change:transform;backface-visibility:hidden;transform:scale(1.12);transition:transform 2.6s cubic-bezier(.16,.84,.3,1)}
   #env.show .zoom{transform:scale(1)}
+  #env:focus{outline:none}
   #env.show:not(.in) .zoom{animation:breathe 3.4s ease-in-out 2.6s infinite}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
   #env.in .zoom{animation:suck 1.15s cubic-bezier(.6,0,.3,1) forwards}
-  @keyframes suck{0%{transform:scale(1)}100%{transform:scale(2.1)}}   /* 티비 쪽으로 확대 */
+  @keyframes suck{0%{transform:scale(var(--s0,1))}100%{transform:scale(2.1)}}   /* 티비 쪽으로 확대 */
   #env .zoom img{display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
   #env .zoom .soft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
   #env .box{position:absolute;left:50%;top:50%;width:max(100%,calc(100vh * 1179 / 2093));width:max(100%,calc(100dvh * 1179 / 2093));aspect-ratio:1179/2093;transform:translate(-50%,-50%)}
   #env .box img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.8s ease .25s;will-change:opacity}
-  #env.show .box img{opacity:1}   /* 흐린 사진 위로 선명한 사진이 서서히 맞춰짐(양옆 흐린 띠는 없음) */
+  #env.show .box img.ld{opacity:1}   /* 흐린 사진 위로 선명한 사진이 서서히 맞춰짐(양옆 흐린 띠는 없음) */
   #env .shine{position:absolute;left:13.6%;top:28.6%;width:72.9%;height:22.9%;overflow:hidden;pointer-events:none}
   #env .shine::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:32%;background:linear-gradient(105deg,rgba(255,255,255,0),rgba(255,255,255,.38) 50%,rgba(255,255,255,0));transform:translateX(-130%) skewX(-12deg);will-change:transform}
   #env.show:not(.in) .shine::after{animation:shine 4.2s cubic-bezier(.45,0,.25,1) 2.4s infinite}   /* 티비 화면에 빛이 스르륵 */
@@ -111,14 +119,15 @@
   /* 청첩장이 나타날 때: 전체가 살짝 커진 상태에서 제자리로 스며들고, 맨 위가 차례로 나타남 */
   .v2.intro.env-done .hero{animation:pageIn 1.5s cubic-bezier(.2,.7,.2,1) both}
   @keyframes pageIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
-  .v2.intro .hero .photo{transition:opacity 1.6s ease .45s,transform 1.8s cubic-bezier(.2,.7,.2,1) .45s}
+  .v2.intro.names-in .hero .photo{transition:opacity 1.6s ease .45s,transform 1.8s cubic-bezier(.2,.7,.2,1) .45s}
   .v2.intro:not(.names-in) .hero .photo{opacity:0;transform:translateY(16px) scale(.97)}
   .v2.intro .hero .names .ch{--d:900ms}
   .v2.intro .hero .names .dot{transition-delay:1.25s,1.25s}
-  .v2.intro .hero .when,.v2.intro .hero .where{transition:opacity 1.2s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
-  .v2.intro .hero .when{transition-delay:1.7s}
-  .v2.intro .hero .where{transition-delay:1.95s}
-  .v2.intro .hero .where+.where{transition-delay:2.1s}
+  /* 나타날 때만 천천히(숨길 때는 바로 숨김: 시작 화면이 뜨자마자 눌러도 날짜가 이름보다 먼저 보이지 않게) */
+  .v2.intro.names-in .hero .when,.v2.intro.names-in .hero .where{transition:opacity 1.2s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+  .v2.intro.names-in .hero .when{transition-delay:1.7s}
+  .v2.intro.names-in .hero .where{transition-delay:1.95s}
+  .v2.intro.names-in .hero .where+.where{transition-delay:2.1s}
   .v2.intro:not(.names-in) .hero .when,.v2.intro:not(.names-in) .hero .where{opacity:0;transform:translateY(10px)}
   /* 폰에서 '애니메이션 제거'(움직임 줄이기)를 켠 사람: 시작 화면은 그대로 보이고, 확대, 숨쉬기, 빛, 깜빡임 없이 서서히 나타나고 사라지기만 함 */
   @media (prefers-reduced-motion:reduce){
@@ -154,10 +163,6 @@
   #env.show .card i{clip-path:inset(-30% -10% -30% -10%)}
   @media (prefers-reduced-motion:reduce){.v2 .ch,.v2 .hero .names .dot{opacity:1;filter:none;transform:none;transition:none}.v2 .hero::before{clip-path:none}}
   /* 한글 글씨체: 마루부리(네이버, 무료). 부드러운 붓 느낌의 명조라 깔끔하면서 고급스러움 */
-  @font-face{font-family:"MaruBuri";font-weight:300;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format("woff2")}
-  @font-face{font-family:"MaruBuri";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format("woff2")}
-  @font-face{font-family:"MaruBuri";font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format("woff2")}
-  @font-face{font-family:"MaruBuri";font-weight:700;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format("woff2")}
   :root{
     --bg:#FFFFFF; --paper:#F7F6F4; --beige:#E6DCCF; --sand:#C8B6A0; --sand-deep:#7C7772;
     --ink:#2E2C2B; --ink-soft:#6E6A67; --line:#E8E6E3;
@@ -365,8 +370,73 @@
   @keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){
     .reveal,.fx,.fx img{opacity:1;transform:none;filter:none;transition:none}
-    .hero .photo img{animation:none}
+    .hero .photo img,.hero .photo img.on{animation:none}
   }
+
+  /* 큰 글씨: 왼쪽 아래 버튼으로 켜고 끔, 본문 글자만 1.2배 */
+  html.bt .page{font-size:19.5px;font-weight:600}
+  html.bt .label{font-size:17px}
+  html.bt h2{font-size:19.5px}
+  html.bt .names{font-size:20.5px;font-weight:600}
+  html.bt .when{font-size:22px}
+  html.bt .where{font-size:18.5px;font-weight:600}
+  html.bt .greeting [data-f="greeting"]{font-size:19.5px;font-weight:600}
+  html.bt .parents{font-size:18.5px;font-weight:600}
+  html.bt .parents .pp{font-size:17.5px;font-weight:600}
+  html.bt .parents .rel{font-size:17px;font-weight:600}
+  html.bt .parents b{font-size:20.5px;font-weight:600}
+  html.bt .cal{font-size:18.5px}
+  html.bt .cal th{font-size:15.5px}
+  html.bt .cal td{font-size:20.5px;font-weight:500}
+  html.bt .dday{font-size:18.5px;font-weight:600}
+  html.bt .note{font-size:17px;font-weight:600}
+  html.bt .film .sound{font-size:15.5px;font-weight:600}
+  html.bt .film-cap{font-size:17px;font-weight:600}
+  html.bt .venue{font-size:23.5px;font-weight:600}
+  html.bt .addr{font-size:18.5px;font-weight:600}
+  html.bt .btn{font-size:17px;font-weight:600}
+  html.bt .info{font-size:18.5px;font-weight:600}
+  html.bt .notice{font-size:18.5px;font-weight:600}
+  html.bt .lead{font-size:18.5px;font-weight:600}
+  html.bt summary{font-size:18.5px;font-weight:600}
+  html.bt summary::after{font-size:23.5px}
+  html.bt .acct{font-size:18.5px;font-weight:600}
+  html.bt .acct .btn{font-size:17px;font-weight:600}
+  html.bt .addcal .btn{font-size:17px;font-weight:600}
+  html.bt .contact .who{font-size:18.5px;font-weight:600}
+  html.bt .contact small{font-size:17px}
+  html.bt .contact b{font-size:20.5px;font-weight:600}
+  html.bt .gb-form input,html.bt .gb-form textarea{font-size:18.5px;font-weight:600}
+  html.bt .gb-list b{font-size:18.5px;font-weight:600}
+  html.bt .gb-list time{font-size:15.5px}
+  html.bt .gb-list p{font-size:18.5px;font-weight:600}
+  html.bt .gb-empty{font-size:18.5px;font-weight:600}
+  html.bt .dog-cap{font-size:17px;font-weight:600}
+  html.bt footer p:not(.title){font-size:18.5px;font-weight:600}
+  html.bt .parents{gap:4px}
+  html.bt .page b,html.bt .page strong{font-weight:700}
+  html.btv footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}   /* 큰 글씨 버튼이 보일 때 맨 아래 공유 버튼을 가리지 않게(좁은 폰, 아이폰 홈 막대) */
+  html.bt footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+  html.bt.v2 .hero .names{font-size:27px;font-weight:600}
+  html.bt.v2 .hero .when{font-size:23px}
+  html.bt .names.big{font-size:32px;font-weight:600}
+  html.bt .when,html.bt .hero .top span{font-weight:400}
+  html.bt .mapimg .m-t,html.bt .mapimg .m-s{font-weight:400}
+  html.bt .dday b{font-size:26px}
+  html.bt .addcal{gap:10px}
+  html.bt .acct .btn{white-space:nowrap;flex-shrink:0}   /* 큰 글씨에서 '복사'가 세로로 쪼개지지 않게 */
+  .toast{z-index:10}   /* 알림은 실제 사이트와 같은 자리에 뜨고, 잠깐 큰 글씨 버튼 위에 그려짐(방금 누른 공유 버튼을 가리지 않게) */
+  html.bt .toast{font-size:16px;width:max-content;max-width:calc(100% - 32px);word-break:keep-all;text-align:center}   /* 큰 글씨: 알림이 화면 반 폭에 묶여 한 글자만 꺾이지 않게 */
+  html.bt #copyBox>div{font-size:17px!important}
+  html.bt .cal .day{width:40px;height:40px;font-weight:700;border-width:2px}
+  .bt-toggle{position:fixed;z-index:9;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:max(12px,calc(50% - 195px*var(--pz,1) + 12px));
+    display:inline-flex;align-items:center;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #D8D3CD;background:rgba(255,255,255,.92);
+    color:#2E2C2B;font-family:inherit;font-size:14px;font-weight:400;line-height:1;box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bt-toggle[aria-pressed="true"]{background:#2E2C2B;color:#fff;border-color:#2E2C2B}
+  .bt-toggle{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+  .bt-toggle.sh{opacity:1;visibility:visible;transition:opacity .35s ease}
+  @media (prefers-reduced-motion:reduce){.bt-toggle,.bt-toggle.sh{transition:none}}
+  .bt-toggle:focus-visible{outline:2px solid #6E6A67;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -525,6 +595,47 @@
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<button class="bt-toggle" id="btToggle" type="button" aria-pressed="false" aria-label="큰 글씨"><span class="bt-l">큰 글씨</span></button>
+<script>/* 큰 글씨 켜고 끄기: 보던 곳이 그대로 보이게 위치 맞춤, 열 때마다 보통 글씨로 시작 */
+(function(){var R=document.documentElement,b=document.getElementById("btToggle");
+function set(on){R.classList.toggle("bt",on);b.setAttribute("aria-pressed",on?"true":"false");b.querySelector(".bt-l").textContent=on?"보통 글씨":"큰 글씨";}
+var on=false;try{localStorage.removeItem("cyjy-bt")}catch(e){}set(on);
+var P=document.querySelector(".page"),done=[];
+/* 줄 수 세기: 글자가 떠오르는 효과 중이라 위아래로 조금 떠 있어도 같은 줄로 셈(가운데가 앞 줄 아래 끝보다 아래일 때만 새 줄) */function lines(e){var r=document.createRange();r.selectNodeContents(e);var a=[].filter.call(r.getClientRects(),function(x){return x.width>=1&&x.height>0}).sort(function(x,y){return x.top-y.top}),n=0,bt=-1e9;for(var i=0;i<a.length;i++){var c=(a[i].top+a[i].bottom)/2;if(c>bt){n++;bt=a[i].bottom;}}return n;}
+function leaves(){var all=P.querySelectorAll("*"),L=[],D=new Map(),T=new Map();for(var i=0;i<all.length;i++){D.set(all[i],getComputedStyle(all[i]).display);T.set(all[i],!!all[i].textContent.trim());}
+for(var i=0;i<all.length;i++){var e=all[i],d=D.get(e);if(d.indexOf("inline")===0&&d!=="inline-block"||d==="none"||d==="contents")continue;if(!T.get(e)||e.closest("svg,#env,.lb"))continue;var c=e.querySelectorAll("*"),leaf=true;for(var j=0;j<c.length;j++){var dd=D.get(c[j]);if(dd&&dd.indexOf("inline")!==0&&dd!=="none"&&T.get(c[j])){leaf=false;break;}}if(leaf)L.push(e);}return L;}
+/* 큰 글씨 맞춤: 글 덩어리마다 보통 글씨 때보다 줄이 늘지 않을 만큼만 키우고, 같은 구역의 같은 종류 글은 같은 크기로 맞춤.
+   버튼이 나란히 있는 줄(공유 버튼 등)도 보통 때보다 줄이 늘지 않게 함 */
+var cid=new WeakMap(),cn=0,GM={},gmW=0,FS=-1,LAST=[],LASTBAD=null;/* 다음 장면에서 다시 볼 때 이미 맞으면 다시 계산하지 않음(느린 폰) */function stillOk(){if(!LASTBAD)return false;for(var i=0;i<LAST.length;i++){var u=LAST[i];if(u.n0&&u.e.isConnected&&LASTBAD(u))return false;}return true;}/* GM: 같은 종류 글의 크기를 기억해서, 계좌 하나를 닫아도 남은 쪽 크기가 바뀌지 않게 함(폭이 바뀌거나 끄면 새로) */function boxId(e){var c=e.closest("section,footer,.hero")||P;if(!cid.has(c))cid.set(c,++cn);return cid.get(c);}
+function rows(c){var t={},n=0;[].forEach.call(c.children,function(x){var r=x.getBoundingClientRect();if(!r.width)return;var k=Math.round(r.top);if(!t[k]){t[k]=1;n++;}});return n;}
+function wraps(){return [].filter.call(P.querySelectorAll("*"),function(e){var c=getComputedStyle(e);return c.display.indexOf("flex")>=0&&c.flexWrap==="wrap"&&e.children.length>1&&!e.closest("svg,#env,.lb")});}
+/* force: 보통 글씨 상태에서 바로 재고 켬(켤 때 화면 다시 그리기를 한 번 줄임) */function fit(force){var sy=scrollY,was=R.classList.contains("bt");done.forEach(function(e){e.style.removeProperty("font-size");e.style.removeProperty("font-weight")});done=[];if(!was&&force!==true)return;
+var fs=0;if(document.fonts&&document.fonts.forEach)document.fonts.forEach(function(f){if(f.status==="loaded")fs++;});/* 글꼴이 새로 도착했으면(늦게 온 굵은 글꼴 등) 기억한 크기를 버리고 새로 잼 */if(innerWidth!==gmW||fs!==FS){GM={};gmW=innerWidth;FS=fs;}R.style.overflowAnchor="none";if(was)R.classList.remove("bt");
+var U=leaves().map(function(e){return{e:e,w:0}}).concat(wraps().map(function(e){return{e:e,w:1}})),FN=new Map(),FB=new Map(),K=new Map(),FW=new Map();
+/* 접힌 계좌처럼 화면에 안 보이는 글은 맞춤에서 뺌(안 그러면 같은 종류 글까지 같이 작아짐) */U=U.filter(function(u){var d=u.e.closest("details");if(d&&!d.open&&!u.e.closest("summary"))return false;return u.e.offsetWidth>0&&u.e.getClientRects().length>0});
+U.forEach(function(u){u.g=[u.e].concat([].slice.call(u.e.querySelectorAll("*")));u.n0=u.w?rows(u.e):lines(u.e);u.g.forEach(function(x){if(!FN.has(x)){var c=getComputedStyle(x);FN.set(x,parseFloat(c.fontSize));FW.set(x,c.fontWeight);}})});
+R.classList.add("bt");U.forEach(function(u){u.g.forEach(function(x){if(!FB.has(x))FB.set(x,parseFloat(getComputedStyle(x).fontSize))})});
+function put(x,k){var c=K.has(x)?K.get(x):1;k=Math.min(k,c);K.set(x,k);if(k<1){x.style.fontSize=(FN.get(x)+(FB.get(x)-FN.get(x))*k).toFixed(2)+"px";if(done.indexOf(x)<0)done.push(x);}}
+function tryK(u,k){u.g.forEach(function(x){var c=K.has(x)?K.get(x):1,kk=Math.min(k,c);if(kk<1)x.style.fontSize=(FN.get(x)+(FB.get(x)-FN.get(x))*kk).toFixed(2)+"px";else x.style.removeProperty("font-size")});}
+function bad(u){return u.w?rows(u.e)>u.n0:(lines(u.e)>u.n0||(u.e.clientWidth>0&&u.e.scrollWidth>u.e.clientWidth+1));}
+/* 줄이 안 늘어나는 가장 큰 크기를 반씩 좁혀 찾음(느린 폰에서 빨리 끝나게) *//* 보통 글씨보다 작게는 절대 안 줄임. 굵게 해서 보통 크기에서도 줄이 넘어가면 그 글만 굵기를 원래대로 */function solve(u){if(!u.n0){u.k=1;return;}tryK(u,1);if(!bad(u)){u.k=1;u.g.forEach(function(x){put(x,1)});return;}var lo=0,hi=1;tryK(u,lo);if(bad(u)){u.g.forEach(function(x){x.style.fontWeight=FW.get(x);if(done.indexOf(x)<0)done.push(x);});tryK(u,1);if(!bad(u)){u.k=1;u.g.forEach(function(x){put(x,1)});return;}tryK(u,lo);if(bad(u)){u.k=lo;u.g.forEach(function(x){put(x,lo)});return;}}for(var i=0;i<6;i++){var m=(lo+hi)/2;tryK(u,m);if(bad(u))hi=m;else lo=m;}u.k=Math.floor(lo*100)/100;tryK(u,u.k);u.g.forEach(function(x){put(x,u.k)});}
+U.filter(function(u){return !u.w}).forEach(solve);
+/* 같은 구역, 같은 종류(예: 오시는 길 안내 세 줄, 계좌 다섯 줄)는 가장 작게 맞춘 크기로 통일 */
+var G={};U.forEach(function(u){if(u.w||!u.n0)return;var e=u.e,key=boxId(e)+"|"+e.tagName+"."+e.className+"|"+(e.parentElement?e.parentElement.tagName+"."+e.parentElement.className:"");(G[key]=G[key]||[]).push(u);});
+Object.keys(G).forEach(function(k){var m=Math.min.apply(null,G[k].map(function(u){return u.k}));if(GM[k]!=null)m=Math.min(m,GM[k]);GM[k]=m;G[k].forEach(function(u){u.g.forEach(function(x){put(x,m)})})});
+U.filter(function(u){return u.w}).forEach(solve);LAST=U;LASTBAD=bad;
+R.style.overflowAnchor="";if(scrollY!==sy)scrollTo(0,sy);}
+function anchor(){var y=innerHeight/3,best=null,bd=1e9;P.querySelectorAll("p,h2,dt,dd,li,summary,td,.acct,.names,.btn,.photo,video,.mapimg,.parents>div").forEach(function(x){var r=x.getBoundingClientRect();if(!r.height||r.bottom<0||r.top>innerHeight)return;var d=r.top<=y&&r.bottom>=y?0:Math.min(Math.abs(r.top-y),Math.abs(r.bottom-y));if(d<bd||(d===bd&&best&&best.contains(x))){bd=d;best=x;}});return best;}
+b.addEventListener("click",function(){var el=anchor(),t0=el?el.getBoundingClientRect().top:0;
+on=!R.classList.contains("bt");if(on){fit(true);set(true);}else{set(false);GM={};fit();}/* 사파리는 굵은 글씨 첫 그리기가 늦어 한 번 더 맞춤 */var keep=function(){if(!el)return;var d=el.getBoundingClientRect().top-t0;if(Math.abs(d)>.5)scrollBy(0,d);};if(on){requestAnimationFrame(function(){if(!stillOk())fit();keep();});/* 굵은 글꼴이 늦게 와도(브라우저가 알림을 안 줘도) 도착하면 새로 맞춤 */if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(R.classList.contains("bt")){GM={};fit();}});setTimeout(function(){if(R.classList.contains("bt")&&!stillOk()){GM={};fit();}},1500);}
+if(el){var d=el.getBoundingClientRect().top-t0;if(d)scrollBy(0,d);}});
+/* 폰 스크롤 때 주소창이 접히며 높이만 바뀌는 건 무시, 폭이 바뀔 때만(회전 등) 다시 맞춤 */var tm,lw=innerWidth;addEventListener("resize",function(){if(innerWidth===lw)return;lw=innerWidth;if(!R.classList.contains("bt"))return;clearTimeout(tm);tm=setTimeout(fit,200)});/* 계좌 여닫기: open 속성이 바뀌는 즉시(화면 그리기 전) 맞춤 *//* 계좌 칸은 나중에 만들어지므로 청첩장 전체에서 open 바뀜을 지켜봄 */if(window.MutationObserver){new MutationObserver(function(){if(R.classList.contains("bt"))fit()}).observe(P,{attributes:true,attributeFilter:["open"],subtree:true});}document.addEventListener("toggle",function(){if(R.classList.contains("bt")&&!stillOk())fit()},true);
+if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fit);/* 큰 글씨용 굵은 글꼴이 늦게 도착하면 다시 맞춤 */document.fonts.addEventListener&&document.fonts.addEventListener("loadingdone",function(){if(R.classList.contains("bt")){GM={};fit();}});}addEventListener("load",fit);window.__btfit=fit;
+/* 본문 사진 미리 받기: 청첩장이 열리고(시작 화면이 사라진 뒤) 쉬는 시간에 아래쪽 사진도 받아 둠. 빠르게 내려도 빈칸이 덜 보이게 */addEventListener("load",function(){(function chk(){if(document.getElementById("env"))return setTimeout(chk,400);setTimeout(function(){document.querySelectorAll('.page img[loading="lazy"]').forEach(function(i){i.loading="eager";});},300);})();});
+/* 큰 글씨용 굵은 글꼴을 미리 받아 둠(누르는 순간 글꼴이 바뀌며 줄이 넘어가지 않게) */addEventListener("load",function(){setTimeout(function(){if(!document.fonts||!document.fonts.load)return;var t=(P.textContent||"").replace(/\s+/g,"").slice(0,4000),f=getComputedStyle(P).fontFamily;document.fonts.load("700 16px "+f,t).catch(function(){});document.fonts.load("600 16px "+f,t).catch(function(){});},3000);});
+/* 방명록 글이 늦게 들어와도 큰 글씨면 다시 맞춤 */var gl=document.getElementById("gbList");if(gl&&window.MutationObserver)new MutationObserver(function(){if(R.classList.contains("bt"))fit()}).observe(gl,{childList:true});
+/* 살짝 내리면 나타나서 계속 떠 있음(맨 위에서는 안 보임) */var sh=function(){var en=document.getElementById("env"),v=(window.pageYOffset||0)>40&&!(en&&!en.classList.contains("gone"));/* 시작 화면이 떠 있는 동안은 버튼 끔 */b.classList.toggle("sh",v);R.classList.toggle("btv",v)};addEventListener("scroll",sh,{passive:true});addEventListener("load",sh);})();
+</script>
 
 <script>
 /* =========================================================
@@ -632,7 +743,7 @@ set("address", val(INFO.address, "주소"));
 set("greeting", INFO.greeting ? esc(INFO.greeting).replace(/\n/g, "<br>") : TODO("인사말"));
 // 양가 이름: 종이 청첩장처럼 가로로 나란히, 가운데 하트
 const side = p => p ? `<div class="side"><span class="pp">${esc(p.father)}${p.father && p.mother ? " · " : ""}${esc(p.mother)}</span>
-  <span class="who"><span class="rel">${esc(p.order)}</span> <b>${esc(p.side === "신랑" ? INFO.groom : INFO.bride)}</b></span>${p.photo ? `<span class="pic${p.zoom ? " zoom" : ""}" data-pp="${esc(p.photo)}"${p.zoom ? ` style="--zw:${p.zoom.width}%;--zl:${p.zoom.left}%;--zt:${p.zoom.top}%"` : ""}><img src="${esc(p.photo)}" alt="${p.side} 사진" loading="lazy"></span>` : ""}</div>` : "<div></div>";
+  <span class="who"><span class="rel">${esc(p.order)}</span> <b>${esc(p.side === "신랑" ? INFO.groom : INFO.bride)}</b></span>${p.photo ? `<span class="pic${p.zoom ? " zoom" : ""}" data-pp="${esc(p.photo)}"${p.zoom ? ` style="--zw:${p.zoom.width}%;--zl:${p.zoom.left}%;--zt:${p.zoom.top}%"` : ""}><img src="${esc(p.photo)}" alt="${p.side} 사진" loading="lazy" fetchpriority="low"></span>` : ""}</div>` : "<div></div>";
 const heartSvg = `<span class="mid" aria-hidden="true"><svg width="18" height="16" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/></svg></span>`;
 set("parents", side(INFO.parents.find(p => p.side === "신랑")) + heartSvg + side(INFO.parents.find(p => p.side === "신부")));
 
@@ -663,7 +774,7 @@ const petal = "Photo";
 const items = INFO.photos.gallery.map(x => typeof x === "string" ? { src: x } : x);
 const pics = items.map(x => x.src);
 const tile = (src, i) => src
-  ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy"></div>`
+  ? `<div class="photo" data-i="${i}"><img src="${esc(src)}" alt="웨딩 사진 ${i + 1}" loading="lazy" fetchpriority="low"></div>`
   : `<div class="photo">${petal}</div>`;
 const SHOW = 15;  // 처음에 보이는 장수(3열 x 5줄), 나머지는 "더 보기"
 document.getElementById("gallery").innerHTML = (pics.length ? pics : Array(9).fill(""))
@@ -748,6 +859,8 @@ if (LIGHTBOX && pics.length) {
 // 영상: 화면에 보이면 소리 없이 자동 재생, 버튼·화면을 누르면 소리와 함께
 if (INFO.video && INFO.video.src) {
   const sec = document.getElementById("filmSec"), v = document.getElementById("film"), snd = document.getElementById("sound");
+  /* 시작 화면이 있는 동안은 영상을 미리 받지 않음(시작 사진이 먼저 오게). 청첩장이 열리면 받기 시작 */
+  if (document.documentElement.classList.contains("v2")) { v.preload = "none"; window.__filmAuto = () => { v.preload = "auto"; v.load(); }; }
   v.src = INFO.video.src; if (INFO.video.poster) v.poster = INFO.video.poster;
   sec.hidden = false;
   // 40% 넘게 보이면 재생, 화면에서 완전히 사라졌을 때만 멈춤 (경계에서 재생·멈춤이 반복되며 깜빡이지 않게)
@@ -806,7 +919,8 @@ document.getElementById("dogCap").innerHTML = INFO.dog.name ? `우리 집 막내
 
 // 캘린더에 추가: 아이폰·갤럭시 기본 캘린더(.ics 파일)와 구글 캘린더
 if (d) {
-  const end = new Date(d.getTime() + 2 * 36e5);
+  /* 구글 캘린더는 한국 시각 기준(해외에서 열어도 서울 17:10 = 그 나라 시각으로 바르게 들어감) */
+  const dk = new Date(INFO.date + "+09:00"), end = new Date(dk.getTime() + 2 * 36e5);
   const z = t => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const title = `${INFO.groom} ♡ ${INFO.bride} 결혼식`;
   const cg = document.getElementById("calGoogle"), ci = document.getElementById("calIcs");
@@ -816,7 +930,7 @@ if (d) {
     else { cg.textContent = "캘린더에 추가"; ci.remove(); }
   }
   if (cg) cg.href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-    + `&text=${encodeURIComponent(title)}&dates=${z(d)}/${z(end)}`
+    + `&text=${encodeURIComponent(title)}&dates=${z(dk)}/${z(end)}`
     + `&location=${encodeURIComponent(INFO.venueName + ", " + INFO.address)}&details=${encodeURIComponent(INFO.siteUrl)}`;
 } else document.querySelector(".addcal")?.remove();
 
