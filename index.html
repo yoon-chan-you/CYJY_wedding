@@ -23,8 +23,17 @@
 <script>/* 청첩장 전체를 390 폭 기준으로 그리고 화면 폭에 맞춰 통째로 늘이고 줄임: 휴대폰 크기, 글자 크기 설정과 상관없이 같은 모습 */(function(){var R=document.documentElement,f=function(){var w=R.clientWidth||innerWidth;R.style.setProperty("--pz",(Math.min(w,430)/390).toFixed(4));};f();addEventListener("resize",f);addEventListener("orientationchange",f);document.addEventListener("DOMContentLoaded",f);})();</script>
 <script>/* 마루부리 글꼴은 예전 모습(?v2=0)에서만 씀. 새 디자인에서는 받지 않아 시작 화면 사진이 더 빨리 옴(화면 글씨는 같음) */(function(){if(new URLSearchParams(location.search).get("v2")==="0"){var st=document.createElement("style");st.textContent="@font-face{font-family:\"MaruBuri\";font-weight:300;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Light.woff2) format(\"woff2\")}@font-face{font-family:\"MaruBuri\";font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Regular.woff2) format(\"woff2\")}@font-face{font-family:\"MaruBuri\";font-weight:600;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2) format(\"woff2\")}@font-face{font-family:\"MaruBuri\";font-weight:700;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-Bold.woff2) format(\"woff2\")}";document.head.appendChild(st);}})();</script>
 <script>/* 새 디자인 (2026-12-07 적용). 주소 끝에 ?v2=0 을 붙이면 예전 모습. 시작 화면(고양이와 티비) -> 누르면 티비 쪽으로 확대되며 청첩장 */(function(){if(new URLSearchParams(location.search).get("v2")!=="0"){var R=document.documentElement;R.classList.add("v2","env-done");var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Gowun+Batang:wght@400;700&display=swap";document.head.appendChild(l);
-  var R0=document.documentElement;R0.classList.remove("env-done");
-  document.addEventListener("DOMContentLoaded",function(){
+  var R0=document.documentElement;
+  /* 같은 날 이미 열어 본 사람(지도 앱에 갔다 돌아와 청첩장이 새로 불려 온 경우 등)은 시작 화면 없이 보던 곳으로 바로 돌아감 */
+  var K="cyjy-seen",today=new Date().toDateString(),seen=null;try{seen=JSON.parse(localStorage.getItem(K)||"null");}catch(x){}
+  var mark=function(){try{var o=[];document.querySelectorAll(".page details").forEach(function(d,i){if(d.open)o.push(i);});localStorage.setItem(K,JSON.stringify({d:today,y:Math.round(window.pageYOffset||0),o:o}));}catch(x){}};
+  var keepY=function(){var t;addEventListener("scroll",function(){clearTimeout(t);t=setTimeout(mark,300);},{passive:true});addEventListener("pagehide",mark);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")mark();});document.addEventListener("toggle",function(){setTimeout(mark,0);},true);};
+  if(seen&&seen.d===today){R0.classList.add("names-in");if("scrollRestoration" in history)history.scrollRestoration="manual";
+    /* 펼쳐 둔 계좌도 그대로 펼치고, 보던 곳으로 옮긴 뒤에 화면을 보여 줌(맨 위가 잠깐 보였다 튀지 않게) */
+    R0.style.visibility="hidden";var shown=function(){R0.style.visibility="";};setTimeout(shown,1000);
+    var back=function(){if(seen.y>0)window.scrollTo(0,seen.y);};document.addEventListener("DOMContentLoaded",function(){var ds=document.querySelectorAll(".page details");(seen.o||[]).forEach(function(i){if(ds[i])ds[i].open=true;});back();requestAnimationFrame(function(){back();shown();});if(window.__filmAuto)window.__filmAuto();keepY();});addEventListener("load",function(){back();setTimeout(back,300);});}
+  var SKIP=!!(seen&&seen.d===today);if(!SKIP)R0.classList.remove("env-done");
+  document.addEventListener("DOMContentLoaded",function(){if(SKIP)return;
     var e=document.createElement("div");e.id="env";e.setAttribute("role","button");e.setAttribute("aria-label","청첩장 열기");e.tabIndex=0;R0.classList.add("intro","pre");
     e.innerHTML='<div class="zoom"><img class="soft" alt="" fetchpriority="high" src="photos/intro_tv_blur.webp"><div class="box"><img class="sharp" alt="" fetchpriority="high" src="photos/intro_tv.webp"><div class="shine"></div></div></div><p class="ttl" aria-label="Our Wedding Day"><span><canvas class="tc"></canvas></span></p><p class="hint" aria-label="TAP TO OPEN"><svg viewBox="0 0 22 20" fill="currentColor"><path d="M11 18S2 12.5 2 6.8A4.3 4.3 0 0111 4.6a4.3 4.3 0 019 2.2C20 12.5 11 18 11 18z"/></svg><canvas class="hc"></canvas></p>';
     /* 넓은 화면(컴퓨터)에서는 청첩장과 같은 폭(최대 430)의 세로 칸 안에만 보임. 글자를 그림으로 그림: 휴대폰, 카톡 글자 크기 설정과 상관없이 화면 폭에 비례해 똑같이 보이게 */
@@ -39,7 +48,7 @@
     document.body.appendChild(e);var pg0=document.querySelector(".page");if(pg0)pg0.inert=true;/* 시작 화면 동안 뒤 청첩장은 키보드와 손가락이 닿지 않게 */if("scrollRestoration" in history)history.scrollRestoration="manual";R0.style.overflow="hidden";window.scrollTo(0,0);
     e.querySelectorAll("img").forEach(function(i){if(i.decode)i.decode().catch(function(){});});var im=e.querySelector(".sharp"),ld=function(){im.classList.add("ld");};/* 선명한 사진은 다 받고 준비된 뒤에만 서서히 보이게(느린 망에서 위에서부터 반쯤 그려지거나 툭 바뀌던 것) */if(im.complete&&im.naturalWidth)(im.decode?im.decode():Promise.resolve()).then(ld,ld);else im.addEventListener("load",function(){(im.decode?im.decode():Promise.resolve()).then(ld,ld);});
     var go=function(){requestAnimationFrame(function(){e.classList.add("show");});};if(im.complete)go();else{im.onload=go;setTimeout(go,1800);}
-    var done=false,open=function(){if(done)return;done=true;
+    var done=false,open=function(){if(done)return;done=true;mark();keepY();
       /* 티비 화면 가운데(사진의 50%, 39.4%)를 화면 위 실제 위치로 계산해 그쪽으로 들어가게 */
       var W=e.clientWidth,H=e.clientHeight,r=1179/2093,iw=Math.max(W,H*r),ih=iw/r,ox=(W-iw)/2,oy=(H-ih)/2;
       var z=e.querySelector(".zoom"),m=getComputedStyle(z).transform,s0=1;if(m&&m!=="none"){var a=m.match(/matrix\(([^,]+)/);if(a)s0=parseFloat(a[1])||1;}
@@ -550,7 +559,7 @@
     <div class="maps">
       <a class="btn" id="naver" target="_blank" rel="noopener">네이버 지도</a>
       <a class="btn" id="kakao" target="_blank" rel="noopener">카카오맵</a>
-      <a class="btn" id="tmap">티맵</a>
+      <a class="btn" id="tmap" target="_blank" rel="noopener">티맵</a>
       <button class="btn" id="copyAddr" type="button">주소 복사</button>
     </div>
     <dl class="info" id="transport"></dl>
@@ -892,6 +901,15 @@ const VENUE = { lat: 37.517681, lng: 126.900073 };
 document.getElementById("naver").href = "https://naver.me/FDcgDwck";   // 네이버 지도 JK아트컨벤션 장소 공유 링크 (주소 검색은 엉뚱한 곳이 찍혀서)
 document.getElementById("kakao").href = "https://kko.to/q_HdbVzkCK";   // 카카오맵 JK아트컨벤션 장소 공유 링크
 document.getElementById("tmap").href = "https://tmap.life/d58bd6f4";   // 티맵 JK아트컨벤션 장소 공유 링크
+/* 카톡 안에서 카카오맵, 티맵을 누르면 청첩장 화면이 지도 주소로 넘어가 버려, 카톡으로 돌아오면 처음부터 다시 열어야 했음.
+   네이버 지도처럼 앱만 바로 열고 청첩장 화면은 그대로 둠. 앱이 없으면(1.5초 안에 앱으로 안 넘어가면) 공유 링크를 새 창으로 엶(청첩장은 그대로) */
+if (/KAKAOTALK/i.test(navigator.userAgent)) [["kakao","kakaomap://place?id=19244225"],["tmap","tmap://route?goalname="+encodeURIComponent("JK아트컨벤션")+"&goalx=126.8997884&goaly=37.5176294"]].forEach(([id,app]) => {
+  const a = document.getElementById(id); if (!a) return;
+  a.addEventListener("click", ev => { ev.preventDefault(); let left = false; const off = () => { if (document.visibilityState === "hidden") left = true; };
+    document.addEventListener("visibilitychange", off); addEventListener("pagehide", off);
+    setTimeout(() => { document.removeEventListener("visibilitychange", off); removeEventListener("pagehide", off); if (!left && document.visibilityState === "visible") window.open(a.href, "_blank", "noopener"); }, 1500);
+    location.href = app; });
+});
 document.getElementById("copyAddr").onclick = () => INFO.address ? copy(INFO.copyAddress || INFO.address, "주소를 복사했어요") : toast("주소가 아직 없어요");
 document.getElementById("transport").innerHTML = INFO.transport.length
   ? INFO.transport.map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.desc)}</dd>`).join("")
